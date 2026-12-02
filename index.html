@@ -107,6 +107,15 @@ dialog::backdrop{background:#081410e6}
 dialog video{display:block;max-width:min(94vw,1000px);max-height:80vh;border-radius:12px;background:#000}
 dialog .cap{color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px 0;font-weight:600}
 dialog .x{min-height:44px;min-width:44px;border-radius:50%;border:0;background:var(--y);color:var(--on-y);font:800 20px sans-serif;cursor:pointer;flex:none}
+/* class photos */
+.gal{columns:3 260px;column-gap:14px;margin-top:28px}
+.ph2{break-inside:avoid;margin:0 0 14px;display:block;width:100%;padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden;cursor:zoom-in;text-align:left;color:var(--ink);font:inherit;box-shadow:0 1px 0 var(--line)}
+.ph2 img{display:block;width:100%;height:auto}
+.ph2 span{display:block;padding:10px 12px;font-size:14px;font-weight:600;line-height:1.4}
+.gal.short .ph2:nth-child(n+7){display:none}
+.ph2.star{border:3px solid var(--y)}.ph2.star span{background:var(--y);color:var(--on-y)}
+.ph2:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+dialog img{display:block;max-width:min(94vw,1000px);max-height:80vh;border-radius:12px}
 /* stories & trial */
 .stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}
 .story{border-radius:18px;padding:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;min-height:180px}
@@ -136,7 +145,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
 <header><div class="bar">
   <a class="logo" href="#top" aria-label="Ms Uyên – về đầu trang"><b>Ms Uyên</b><small>Gen Z giỏi IELTS</small></a>
   <nav aria-label="Mục lục">
-    <a href="#khoa-hoc">Khóa học</a><a href="#clip">Clip phản xạ</a><a href="#cau-chuyen">Câu chuyện nghề</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
+    <a href="#khoa-hoc">Khóa học</a><a href="#lop-hoc">Lớp học</a><a href="#clip">Clip phản xạ</a><a href="#cau-chuyen">Câu chuyện nghề</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
   </nav>
   <a class="btn y zalo" href="#lien-he">Nhắn Zalo</a>
 </div></header>
@@ -182,6 +191,13 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
   <div class="grp"><h3>Giao tiếp</h3><div class="cards" id="c-gt"></div></div>
 </div></section>
 
+<section class="band" id="lop-hoc"><div class="wrap">
+  <h2>Lớp học thực tế</h2>
+  <p class="lead">Lớp nhóm offline buổi sáng và buổi tối, lớp online 1-1 cho học viên ở xa. Bấm vào ảnh để xem lớn.</p>
+  <div class="gal" id="gal"></div>
+  <div style="text-align:center;margin-top:8px"><button class="btn o" id="galMore" hidden>Xem thêm ảnh lớp</button></div>
+</div></section>
+
 <section class="band clips" id="clip"><div class="wrap">
   <h2>Clip phản xạ</h2>
   <p class="lead">Bấm vào clip để xem. Mỗi clip là một câu hỏi thật, kèm câu trả lời mẫu và phát âm.</p>
@@ -217,7 +233,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
 <footer>© Ms Uyên · IELTS tinh gọn tự nhiên · Cabin speak</footer>
 
 <dialog id="dlg" aria-label="Xem clip">
-  <video id="vid" controls playsinline preload="none"></video>
+  <video id="vid" controls playsinline preload="none"></video><img id="pimg" alt="" hidden>
   <div class="cap"><span id="vcap"></span><button class="x" id="close" aria-label="Đóng">×</button></div>
 </dialog>
 
@@ -254,6 +270,7 @@ const dlg=$('dlg'),vid=$('vid');
 $('board').addEventListener('click',e=>{
   const b=e.target.closest('.clip');if(!b)return;const c=CLIP[+b.dataset.i];
   vid.poster='posters/'+encodeURIComponent(c.file)+'.jpg';vid.src='videos/'+encodeURIComponent(c.file)+'.mp4';
+  vid.hidden=false;pimg.hidden=true;
   $('vcap').textContent=c.ten+' — '+c.phu;
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
   vid.play().catch(()=>{});
@@ -262,6 +279,14 @@ const shut=()=>{vid.pause();vid.removeAttribute('src');vid.load();dlg.close?dlg.
 $('close').addEventListener('click',shut);
 dlg.addEventListener('click',e=>{if(e.target===dlg)shut();});
 dlg.addEventListener('cancel',()=>{vid.pause();});
+
+/* class photos */
+$('gal').innerHTML=(typeof LOP_HOC!=='undefined'?LOP_HOC:[]).map((p,i)=>`<button class="ph2${p.noiBat?' star':''}" data-p="${i}"><img src="lop-hoc/${encodeURIComponent(p.file)}.jpg" alt="${esc(p.chu)}" loading="lazy"><span>${esc(p.chu)}</span></button>`).join('');
+const pimg=$('pimg');
+if(LOP_HOC.length>6){$('gal').classList.add('short');$('galMore').hidden=false;$('galMore').addEventListener('click',()=>{$('gal').classList.remove('short');$('galMore').hidden=true;});}
+$('gal').addEventListener('click',e=>{const b=e.target.closest('.ph2');if(!b)return;const p=LOP_HOC[+b.dataset.p];
+  vid.hidden=true;pimg.hidden=false;pimg.src='lop-hoc/'+encodeURIComponent(p.file)+'.jpg';pimg.alt=p.chu;$('vcap').textContent=p.chu;
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');});
 
 /* stories */
 $('stories').innerHTML=CAU_CHUYEN.map(s=>`<article class="story"><span class="tag">${esc(s.the)}</span><h3>${esc(s.ten)}</h3>${

@@ -90,3 +90,24 @@ const CAU_CHUYEN = [
 const HOC_THU = [
   { link:"hoc-thu/kitty-hawk/index.html", ten:"Kitty Hawk 1903", phu:"Trò chơi đọc hiểu song ngữ về lịch sử ngành bay — luyện IELTS Reading, có giọng đọc Anh – Việt." }
 ];
+
+/* ---------- ẢNH LỚP HỌC ----------
+   Thêm ảnh mới: tải file .jpg vào thư mục lop-hoc/ rồi chép thêm 1 dòng như mẫu.
+   noiBat: true → ảnh được làm nổi bật (dùng cho kết quả học viên) */
+const LOP_HOC = [
+  { file:"ket-qua-ielts-6-5", chu:"Thêm 1 bạn đạt IELTS 6.5 sau 3 tháng luyện (Listening 8.0)", noiBat:true },
+  { file:"ielts-chieu-sinh",  chu:"Lớp IELTS · Thứ 2–6, 19h–21h" },
+  { file:"giao-tiep-t4-5",    chu:"Lớp giao tiếp · Thứ 4–5, 19h–21h" },
+  { file:"ielts-giai-de",     chu:"IELTS giải đề · kiểm tra Writing Task 2 cuối tuần" },
+  { file:"toeic-7h-sang-1",   chu:"Lớp TOEIC ca sáng 7h" },
+  { file:"ielts-academic",    chu:"IELTS Academic · cả lớp chạy hết công suất" },
+  { file:"ielts-online-1-1",  chu:"IELTS Academic online 1-1 và 2-1 — học viên ở Đức, bác sĩ, sinh viên ngôn ngữ Anh" },
+  { file:"ielts-troi-mua",    chu:"Trời mưa mà lớp IELTS vẫn đông đủ" },
+  { file:"vstep-3-5",         chu:"Lớp VSTEP · Thứ 3–5, 19h · tài liệu tinh gọn" },
+  { file:"toeic-8h-sang",     chu:"Lớp TOEIC 8h sáng" },
+  { file:"ielts-lop-3",       chu:"Lớp IELTS" },
+  { file:"ielts-lop-toi-1",   chu:"Lớp IELTS buổi tối" },
+  { file:"toeic-7h-sang-2",   chu:"TOEIC ca sáng 7h — vẫn dạy đều" },
+  { file:"lop-hoc-1",         chu:"Giờ học trên lớp" },
+  { file:"ielts-lop-toi-2",   chu:"Lớp IELTS làm bài tại lớp" }
+];
