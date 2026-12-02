@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ms Uyên · Tiếng Anh</title>
+<meta name="description" content="Ms Uyên – IELTS tinh gọn tự nhiên, luyện phỏng vấn tiếp viên và mặt đất, TOEIC, APTIS, PTE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident teacher who works at the airport — friendly, practical, never salesy.
+   IDEA: a boarding pass and the airport departure board: every learner is a passenger heading to a destination.
+   PICTURE: a large boarding pass in the hero, "From: hôm nay → To: mục tiêu của bạn", gate = Zalo.
+   COLOUR and TYPE: Ms Uyên yellow #F5B700 dominant, deep cabin green support, cream-mint ground as in her clips; Be Vietnam Pro throughout.
+   LAYOUT: sticky top bar; hero band; courses grouped like flights; clip board with filters; stories; trial corner; contact gate. */
+:root{color-scheme:light dark;--bg:light-dark(#fffbef,#0f2620);--bg2:light-dark(#eaf4ee,#14322a);--ink:light-dark(#17302a,#f4eedc);--dim:light-dark(#4d625b,#b9c7bf);--y:#f5b700;--yd:light-dark(#8a6400,#ffd35c);--g:light-dark(#1d4d40,#2c6b59);--card:light-dark(#ffffff,#183a31);--line:light-dark(#e4dcc4,#2a4c42);--on-y:#1b1503}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+[hidden]{display:none!important}
+.route strong.long{font-size:clamp(22px,2.8vw,30px);line-height:1.1}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.lead{color:var(--dim);max-width:62ch;margin:.6em 0 0}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 22px;border-radius:999px;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:2px solid transparent}
+.btn.y{background:var(--y);color:var(--on-y)}
+.btn.o{border-color:currentColor;background:transparent;color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.clip:focus-visible,nav a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.logo{display:inline-flex;flex-direction:column;background:var(--y);color:var(--on-y);border-radius:10px;padding:5px 12px;line-height:1.05;text-decoration:none;flex:none}
+.logo b{font-size:18px;font-weight:800}.logo small{font-size:11px;font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--dim)}
+nav a:hover{color:var(--ink);background:var(--bg2)}
+.bar .btn{min-height:40px;padding:0 16px;font-size:15px;flex:none}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--bg) 0 45%,var(--bg2));padding-top:clamp(32px,5vw,72px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,56px);font-weight:800;line-height:1.05}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--y) 62% 92%,transparent 92%)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:28px 0 0;padding:0;list-style:none;font-size:15px}
+.facts li{border-top:2px solid var(--line);padding-top:8px;color:var(--dim)}
+.facts b{display:block;color:var(--ink);font-size:17px}
+/* boarding pass */
+.pass{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 34%;background:var(--card);border-radius:22px;box-shadow:0 1px 0 var(--line),0 24px 60px -20px #1d4d4055;transform:rotate(-2deg);overflow:hidden}
+.pass .main{padding:22px 24px}
+.pass .top{display:flex;justify-content:space-between;align-items:center;background:var(--g);color:#fff;margin:-22px -24px 18px;padding:14px 24px;font-weight:700;font-size:14px}
+.pass .top .logo{font-size:12px;padding:3px 10px}.pass .top .logo b{font-size:15px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px}
+.route small,.kv small{display:block;font-size:12px;color:var(--dim);font-weight:600}
+.route strong{display:block;font-size:clamp(30px,4.4vw,48px);font-weight:800;line-height:1}
+.route .to strong{color:var(--yd)}
+.route em{font-style:normal;font-size:14px;font-weight:600;color:var(--dim)}
+.route svg{width:clamp(44px,6vw,70px);height:auto;margin-bottom:8px;color:var(--y)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;padding-top:16px;border-top:2px dashed var(--line)}
+.kv b{font-size:15px}
+.stub{background:var(--y);color:var(--on-y);padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-left:3px dashed #1b150355}
+.stub small{font-size:12px;font-weight:600;opacity:.75;display:block}.stub b{font-size:17px;display:block}
+.code{height:46px;background:repeating-linear-gradient(90deg,#1b1503 0 2px,transparent 2px 4px,#1b1503 4px 7px,transparent 7px 9px,#1b1503 9px 10px,transparent 10px 13px)}
+.pass:before,.pass:after{content:"";position:absolute;right:calc(34% - 13px);width:26px;height:26px;border-radius:50%;background:var(--bg2)}
+.pass:before{top:-13px}.pass:after{bottom:-13px}
+@media (prefers-reduced-motion:no-preference){.pass{animation:board 1s cubic-bezier(.2,.8,.2,1) both}@keyframes board{from{transform:translateY(30px) rotate(-6deg);opacity:0}}}
+/* courses */
+.grp{margin-top:36px}
+.grp>h3{font-size:15px;color:var(--dim);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.grp>h3:after{content:"";flex:1;height:2px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.course.star{border:2px solid var(--y)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--g);color:#fff}
+.tag.y{background:var(--y);color:var(--on-y)}
+.course p{margin:0;color:var(--dim);font-size:15px}
+.course ul{margin:0;padding-left:1.1em;font-size:15px}
+.course .meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:14px;font-weight:600}
+.course .meta a{color:var(--yd)}
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.care{background:var(--g);color:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.care h3{font-size:clamp(21px,2.4vw,26px);color:var(--y)}
+.care p{margin:0;opacity:.9}.care ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.care li{background:#ffffff14;border-radius:10px;padding:10px 12px;font-weight:600}
+.care li:before{content:"✓ ";color:var(--y);font-weight:800}
+.care small{opacity:.8;font-size:14px}
+.duo .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+/* clips */
+.clips{background:var(--bg2)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:24px 0 20px;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:14px;align-items:start}
+.clip{display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;color:var(--ink);font:inherit;box-shadow:0 1px 0 var(--line)}
+.clip .ph{position:relative;aspect-ratio:1;background:#000 center/cover no-repeat}
+.clip .ph:after{content:"";position:absolute;inset:auto auto 10px 10px;width:42px;height:42px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%231b1503'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 4px 12px #0005}
+.clip .tx{padding:10px 12px 12px}
+.clip b{display:block;font-size:15px;line-height:1.3}
+.clip small{color:var(--dim);font-size:13px}
+.clip:hover .ph{filter:brightness(1.06)}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1000px);max-height:92vh;overflow:visible}
+dialog::backdrop{background:#081410e6}
+dialog video{display:block;max-width:min(94vw,1000px);max-height:80vh;border-radius:12px;background:#000}
+dialog .cap{color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px 0;font-weight:600}
+dialog .x{min-height:44px;min-width:44px;border-radius:50%;border:0;background:var(--y);color:var(--on-y);font:800 20px sans-serif;cursor:pointer;flex:none}
+/* stories & trial */
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}
+.story{border-radius:18px;padding:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;min-height:180px}
+.story .soon{margin-top:auto;font-size:14px;color:var(--dim);font-weight:600}
+.story details summary{cursor:pointer;font-weight:700;color:var(--yd)}
+.trial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.game{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.game svg{width:100%;height:100%;display:block;min-height:170px}
+.game div{padding:20px;display:flex;flex-direction:column;gap:8px}
+.game p{margin:0;color:var(--dim);font-size:15px}
+.game span{margin-top:auto;font-weight:700;color:var(--yd)}
+.more{border:2px dashed var(--line);border-radius:18px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--dim);font-weight:600}
+/* gate */
+.gate{background:var(--g);color:#fff}
+.gate .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.gate h2{color:#fff}.gate .lead{color:#dfe9e3}
+.gate .box{background:var(--y);color:var(--on-y);border-radius:22px;padding:24px;display:grid;gap:12px}
+.gate .box small{font-weight:600;opacity:.75}
+.gate .num{font-size:clamp(28px,4vw,40px);font-weight:800;white-space:nowrap}
+.gate .box .btn{background:var(--g);color:#fff;justify-content:center}
+footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--dim)}
+@media(max-width:860px){.hgrid,.duo,.gate .wrap,.trial{grid-template-columns:minmax(0,1fr)}.pass{transform:none;max-width:560px}}
+@media(max-width:600px){.bar>.btn{display:none}.pass{grid-template-columns:minmax(0,1fr)}.stub{border-left:0;border-top:3px dashed #1b150355;flex-direction:row;align-items:center}.stub .code{flex:1;height:38px}.pass:before,.pass:after{display:none}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.game{grid-template-columns:minmax(0,1fr)}.game svg{min-height:140px;max-height:170px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#top" aria-label="Ms Uyên – về đầu trang"><b>Ms Uyên</b><small>Gen Z giỏi IELTS</small></a>
+  <nav aria-label="Mục lục">
+    <a href="#khoa-hoc">Khóa học</a><a href="#clip">Clip phản xạ</a><a href="#cau-chuyen">Câu chuyện nghề</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
+  </nav>
+  <a class="btn y zalo" href="#lien-he">Nhắn Zalo</a>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap hgrid">
+  <div>
+    <h1>Tiếng Anh <span>tinh gọn, tự nhiên</span> — cho kỳ thi và cho nghề bay</h1>
+    <p class="lead">Ms Uyên dạy IELTS, TOEIC, APTIS, PTE và luyện phỏng vấn tiếp viên, mặt đất. Người dạy đang làm việc tại sân bay, nên câu trả lời học viên luyện là câu trả lời dùng được thật.</p>
+    <div class="cta"><a class="btn y zalo" href="#lien-he">Test trình độ & tư vấn lộ trình</a><a class="btn o" href="#clip">Xem clip phản xạ</a></div>
+    <ul class="facts">
+      <li><b>~10 năm</b>dạy tiếng Anh</li>
+      <li><b>~5 năm</b>phiên dịch & canh thi IELTS</li>
+      <li><b>Nhân viên mặt đất</b>đang làm tại sân bay</li>
+      <li><b>TESOL · ELT Methods</b>OPEN – U.S. Dept. of State</li>
+    </ul>
+  </div>
+  <div class="pass" role="img" aria-label="Thẻ lên máy bay: từ hôm nay đến mục tiêu của bạn, cổng Zalo">
+    <div class="main">
+      <div class="top"><span class="logo"><b>Ms Uyên</b></span><span>BOARDING PASS</span></div>
+      <div class="route">
+        <div><small>Từ</small><strong>NOW</strong><em>Trình độ hôm nay</em></div>
+        <svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 16h40" stroke="currentColor" stroke-width="3" stroke-dasharray="4 5"/><path d="M40 6l8 0 10 10-10 10h-8l6-10z" fill="currentColor"/></svg>
+        <div class="to"><small>Đến</small><strong id="dest">7.0</strong><em id="destName">IELTS</em></div>
+      </div>
+      <div class="kv">
+        <div><small>Hành khách</small><b>Bạn</b></div>
+        <div><small>Lớp</small><b>1-1 · Nhóm</b></div>
+        <div><small>Hình thức</small><b>Online</b></div>
+      </div>
+    </div>
+    <div class="stub"><div><small>Cổng</small><b>Zalo</b></div><div><small>Giờ lên tàu</small><b>Hôm nay</b></div><div class="code"></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="khoa-hoc"><div class="wrap">
+  <h2>Khóa học</h2>
+  <p class="lead">Học phí và lịch học được tư vấn riêng theo trình độ của từng bạn — nhắn Zalo để Ms Uyên xếp lộ trình.</p>
+  <div class="grp"><h3>Luyện phỏng vấn hàng không</h3><div class="duo"><div class="cards" id="c-hk"></div><aside class="care" id="care"></aside></div></div>
+  <div class="grp"><h3>Chứng chỉ tiếng Anh</h3><div class="cards" id="c-cc"></div></div>
+  <div class="grp"><h3>Giao tiếp</h3><div class="cards" id="c-gt"></div></div>
+</div></section>
+
+<section class="band clips" id="clip"><div class="wrap">
+  <h2>Clip phản xạ</h2>
+  <p class="lead">Bấm vào clip để xem. Mỗi clip là một câu hỏi thật, kèm câu trả lời mẫu và phát âm.</p>
+  <div class="chips" role="group" aria-label="Lọc theo chủ đề" id="chips"></div>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="band" id="cau-chuyen"><div class="wrap">
+  <h2>Câu chuyện nghề</h2>
+  <p class="lead">Chuyện thật ở quầy check-in, phòng thi tuyển và trên đường đi làm nghề hàng không.</p>
+  <div class="stories" id="stories"></div>
+</div></section>
+
+<section class="band clips" id="hoc-thu"><div class="wrap">
+  <h2>Góc học thử</h2>
+  <p class="lead">Trò chơi và bài luyện nhỏ để bạn thử cách học của Ms Uyên trước khi đăng ký.</p>
+  <div class="trial" id="trial"></div>
+</div></section>
+
+<section class="band gate" id="lien-he"><div class="wrap">
+  <div>
+    <h2>Sẵn sàng lên chuyến bay của bạn?</h2>
+    <p class="lead">Nhắn Zalo cho Ms Uyên để làm bài test trình độ, nhận tư vấn lộ trình 1-1 và thông tin học phí.</p>
+  </div>
+  <div class="box">
+    <small>Zalo Ms Uyên</small>
+    <div class="num" id="zaloNum"></div>
+    <a class="btn" id="zaloBtn" href="#" target="_blank" rel="noopener">Mở Zalo nhắn tin</a>
+    <a class="btn o" id="ttBtn" href="#" target="_blank" rel="noopener" hidden>Kênh TikTok</a>
+  </div>
+</div></section>
+</main>
+<footer>© Ms Uyên · IELTS tinh gọn tự nhiên · Cabin speak</footer>
+
+<dialog id="dlg" aria-label="Xem clip">
+  <video id="vid" controls playsinline preload="none"></video>
+  <div class="cap"><span id="vcap"></span><button class="x" id="close" aria-label="Đóng">×</button></div>
+</dialog>
+
+<script src="noi-dung.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const zaloUrl='https://zalo.me/'+encodeURIComponent(LIEN_HE.zalo);
+
+/* courses */
+const course=k=>`<article class="course${k.noiBat?' star':''}">
+  ${k.noiBat?'<span class="tag y">Khóa chính</span>':k.dongHanh?'<span class="tag">Có đồng hành sau khóa</span>':''}
+  <h3>${esc(k.ten)}</h3><p>${esc(k.moTa)}</p>
+  <ul>${k.y.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="meta"><span>${esc(k.hinhThuc)}${k.khaiGiang?' · Khai giảng '+esc(k.khaiGiang):''}</span><a href="${zaloUrl}" target="_blank" rel="noopener">Học phí: inbox Zalo</a></div>
+</article>`;
+$('c-hk').innerHTML=KHOA_HOC.filter(k=>k.nhom==='hang-khong').map(course).join('');
+$('c-cc').innerHTML=KHOA_HOC.filter(k=>k.nhom==='chung-chi').map(course).join('');
+$('c-gt').innerHTML=KHOA_HOC.filter(k=>k.nhom==='giao-tiep').map(course).join('');
+$('care').innerHTML=`<h3>${esc(DONG_HANH.tieuDe)}</h3><p>${esc(DONG_HANH.moTa)}</p><ul>${DONG_HANH.y.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><small>${esc(DONG_HANH.ghiChu)}</small>`;
+
+/* clips */
+const TOPICS={'all':'Tất cả','tiep-vien':'Phỏng vấn tiếp viên','hau-truong':'Hậu trường hàng không','giao-tiep':'Giao tiếp','ielts':'IELTS','toeic':'TOEIC'};
+const used=new Set(CLIP.map(c=>c.chuDe));
+let cur='all';
+$('chips').innerHTML=Object.entries(TOPICS).filter(([k])=>k==='all'||used.has(k)).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${esc(v)}</button>`).join('');
+const drawBoard=()=>{
+  $('board').innerHTML=CLIP.map((c,i)=>({c,i})).filter(({c})=>cur==='all'||c.chuDe===cur).map(({c,i})=>`<button class="clip" data-i="${i}"><span class="ph" style="background-image:url('posters/${encodeURIComponent(c.file)}.jpg')"></span><span class="tx"><b>${esc(c.ten)}</b><small>${esc(c.phu)}</small></span></button>`).join('');
+};
+drawBoard();
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);drawBoard();});
+const dlg=$('dlg'),vid=$('vid');
+$('board').addEventListener('click',e=>{
+  const b=e.target.closest('.clip');if(!b)return;const c=CLIP[+b.dataset.i];
+  vid.poster='posters/'+encodeURIComponent(c.file)+'.jpg';vid.src='videos/'+encodeURIComponent(c.file)+'.mp4';
+  $('vcap').textContent=c.ten+' — '+c.phu;
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  vid.play().catch(()=>{});
+});
+const shut=()=>{vid.pause();vid.removeAttribute('src');vid.load();dlg.close?dlg.close():dlg.removeAttribute('open');};
+$('close').addEventListener('click',shut);
+dlg.addEventListener('click',e=>{if(e.target===dlg)shut();});
+dlg.addEventListener('cancel',()=>{vid.pause();});
+
+/* stories */
+$('stories').innerHTML=CAU_CHUYEN.map(s=>`<article class="story"><span class="tag">${esc(s.the)}</span><h3>${esc(s.ten)}</h3>${
+  s.sapDang||!s.noiDung.length?'<span class="soon">Bài viết sắp đăng</span>':`<details><summary>Đọc câu chuyện</summary>${s.noiDung.map(p=>`<p>${esc(p)}</p>`).join('')}</details>`}</article>`).join('');
+
+/* trial */
+const art=`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#1d4d40"/><rect y="100" width="200" height="50" fill="#e8cf8c"/><path d="M0 104q50-14 100 0t100 0v46H0z" fill="#d9b86a"/><circle cx="160" cy="34" r="14" fill="#f5b700"/><g transform="translate(52 58)" fill="#fffbef"><rect x="0" y="10" width="76" height="4"/><rect x="0" y="22" width="76" height="4"/><rect x="34" y="8" width="3" height="20"/><path d="M76 14l14 4-14 4z"/></g><g fill="#fffbef" opacity=".8"><path d="M30 30q5-5 10 0q5-5 10 0" stroke="#fffbef" fill="none" stroke-width="2"/></g></svg>`;
+$('trial').innerHTML=HOC_THU.map(h=>`<a class="game" href="${esc(h.link)}">${art}<div><h3>${esc(h.ten)}</h3><p>${esc(h.phu)}</p><span>Chơi thử →</span></div></a>`).join('')+'<div class="more">Thêm bài học thử sắp ra mắt</div>';
+
+/* contact */
+$('zaloNum').textContent=LIEN_HE.zaloHienThi;
+$('zaloBtn').href=zaloUrl;
+if(LIEN_HE.tiktok){$('ttBtn').href=LIEN_HE.tiktok;$('ttBtn').hidden=false;}
+
+/* boarding pass destination cycles */
+const D=[['7.0','IELTS'],['Trúng tuyển','Tiếp viên'],['B2','APTIS'],['Tự tin','Giao tiếp']];
+let di=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{di=(di+1)%D.length;$('dest').textContent=D[di][0];$('dest').classList.toggle('long',D[di][0].length>4);$('destName').textContent=D[di][1];},2800);
+}
+</script>
+</body>
+</html>

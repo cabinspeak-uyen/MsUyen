@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitty Hawk 1903</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet bedtime-story game for IELTS Reading — patient, wondering, a little playful.
+   IDEA: an old pixel adventure cartridge about the history of flight, played on a small machine.
+   PICTURE: the 4:3 pixel stage itself — dunes, birds, balloon, glider, the Wright Flyer.
+   COLOUR and TYPE: dusk teal sky, warm sand and lamp gold (Ms Uyên yellow); Silkscreen labels, JetBrains Mono bilingual lines.
+   LAYOUT: one centred housing: title bar, stage, scene dots; everything else lives inside the stage. */
+:root{color-scheme:dark;--bg:#0f1716;--frame:#22302e;--ink:#f3ead6;--dim:#a99e86;--gold:#ffc81e;--red:#e0533f;--card:#efe2c2;--cardink:#2b2418}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#1b2a28 0,var(--bg) 70%);color:var(--ink);font:16px/1.5 "JetBrains Mono",ui-monospace,monospace;display:flex;align-items:center;justify-content:center;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{width:min(100vw,980px);padding:12px}
+.win{background:var(--frame);border:3px solid #0a0f0e;box-shadow:0 0 0 2px #3c4e4a inset,0 18px 40px #0008}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 10px;font:700 12px "Silkscreen",monospace;color:var(--dim);border-bottom:3px solid #0a0f0e}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{font:700 12px "Silkscreen",monospace;color:var(--ink);background:#33443f;border:2px solid #0a0f0e;padding:4px 8px;min-height:32px;cursor:pointer}
+.bar button:focus-visible,.choice:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stage{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.chip{position:absolute;font:700 clamp(11px,2.6vw,20px) "Silkscreen",monospace;padding:.15em .5em;background:#2a1d16e6;color:#ffe9b8;border:2px solid #d9a441;white-space:nowrap;pointer-events:none;transition:opacity .25s}
+#label{left:3%;top:4%;opacity:0}
+#label.red{color:#ffd2c8;border-color:var(--red)}
+#hint{left:50%;top:4%;transform:translateX(-50%);background:#14110de6;border-color:#e9dfc8;color:#fff;opacity:0;font-size:clamp(9px,2vw,15px)}
+#hint.on{opacity:1;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{border-color:var(--gold);color:var(--gold)}}
+#hud{right:3%;top:4%;opacity:0;font-size:clamp(10px,2.3vw,17px)}
+#vocab{right:3%;bottom:29%;opacity:0;background:#fff7e3f2;color:var(--cardink);border-color:var(--gold);font:700 clamp(10px,2.2vw,16px) "JetBrains Mono",monospace;text-align:center;line-height:1.25}
+#vocab small{display:block;font-weight:500;color:#b23b28;font-size:.85em}
+#vocab b{display:block;font:700 .7em "Silkscreen",monospace;color:#9a7a2c}
+.sub{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:min(92%,760px);background:#0d0b09e0;border:2px solid #4a3f30;padding:.5em .9em;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.sub.on{opacity:1;pointer-events:auto}
+.sub .en{font-weight:700;font-size:clamp(12px,2.6vw,21px);color:#fff;min-height:1.3em}
+.sub .vi{font-weight:500;font-size:clamp(11px,2.2vw,17px);color:#cfc3a6;min-height:1.3em}
+.title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(4px,1.2vw,12px);pointer-events:none}
+.title h1{margin:0;font:700 clamp(24px,7.5vw,62px)/1 "Silkscreen",monospace;color:#fff4d6;text-shadow:3px 3px 0 #2a1d16,0 0 18px #ffc81e55}
+.title h2{margin:0;font:400 clamp(12px,3vw,24px) "Silkscreen",monospace;color:var(--gold)}
+.title p{margin:0;font:500 clamp(11px,2.3vw,16px) "JetBrains Mono",monospace;color:#e9dfc8}
+.btn{pointer-events:auto;font:700 clamp(12px,2.6vw,18px) "Silkscreen",monospace;background:var(--gold);color:#201a0c;border:3px solid #201a0c;box-shadow:3px 3px 0 #201a0c;padding:.35em 1em;min-height:44px;cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #201a0c}
+.title .by{font:700 clamp(10px,2vw,14px) "JetBrains Mono",monospace;color:#cfc3a6}
+.panel{position:absolute;inset:6% 7% 30%;background:var(--card);color:var(--cardink);border:3px solid #6b5432;box-shadow:5px 5px 0 #0008;padding:clamp(8px,2.2vw,20px);font-size:clamp(9px,1.9vw,14px);line-height:1.4;overflow:auto;opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel h3{margin:0;font:700 clamp(13px,3vw,24px) "Silkscreen",monospace}
+.panel .meta{font-weight:700;font-size:.85em;color:#7b6440;border-bottom:2px solid #c9b48a;padding-bottom:.4em;margin-bottom:.5em}
+.panel dl{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:.35em .8em;margin:0}
+.panel dt{font-weight:700;font-size:.85em;color:#7b6440}
+.panel dd{margin:0}
+.panel em{color:#9a4a2a}
+.quiz{inset:5% 5% 5%}
+.q{border-top:2px dashed #c9b48a;padding:.45em 0}
+.q p{margin:0 0 .3em}
+.opts{display:flex;flex-wrap:wrap;gap:.4em}
+.choice{font:700 clamp(9px,1.8vw,13px) "Silkscreen",monospace;background:#fff8e6;color:var(--cardink);border:2px solid #6b5432;padding:.25em .6em;min-height:34px;cursor:pointer}
+.choice.ok{background:#3c9a5f;color:#fff}.choice.no{background:var(--red);color:#fff}
+.why{font-size:.9em;color:#5d4b2c;margin-top:.25em}
+.end{display:grid;gap:.5em;text-align:center}
+.end .brand{background:#1d1913;color:#fff;padding:.7em;border:3px solid var(--gold)}
+.end .brand b{color:var(--gold);font:700 clamp(14px,3vw,24px) "Silkscreen",monospace;display:block}
+.vlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2em 1em;text-align:left}
+.dots{display:flex;gap:6px;justify-content:center;padding:8px}
+.dots i{width:12px;height:12px;background:#33443f;border:2px solid #0a0f0e}
+.dots i.on{background:var(--gold)}
+.holdbar{position:absolute;left:30%;right:30%;top:13%;height:10px;border:2px solid #fff;background:#0008;opacity:0}
+.holdbar i{display:block;height:100%;width:0;background:var(--gold)}
+.note{font:500 12px "JetBrains Mono",monospace;color:#7e8f8a;text-align:center;padding-top:6px}
+@media (prefers-reduced-motion:reduce){#hint.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="win">
+    <div class="bar"><span class="t">kittyhawk_1903.exe — Ms Uyên · IELTS Reading story</span>
+      <button id="snd" aria-label="Bật/tắt âm thanh">♪ ON</button>
+      <button id="lang" aria-label="Giọng đọc">VOICE: EN</button>
+      <button id="restart" aria-label="Chơi lại">↺</button></div>
+    <div class="stage" id="stage">
+      <canvas id="cv" width="240" height="180"></canvas>
+      <div class="title" id="title">
+        <h1>KITTY HAWK 1903</h1>
+        <h2>THE HISTORY OF FLIGHT</h2>
+        <p>Lịch sử của chuyến bay đầu tiên</p>
+        <span style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" id="begin">▶ BEGIN</button><button class="btn" id="auto" style="background:#efe2c2">▶ AUTO PLAY</button></span>
+        <span class="by">by Ms Uyên · IELTS Tinh Gọn Tự Nhiên</span>
+      </div>
+      <div class="chip" id="label"></div>
+      <div class="chip" id="hint"></div>
+      <div class="chip" id="hud"></div>
+      <div class="chip" id="vocab"></div>
+      <div class="holdbar" id="holdbar"><i></i></div>
+      <div class="panel" id="card"></div>
+      <div class="panel quiz" id="quiz"></div>
+      <div class="sub" id="sub"><div class="en" id="en"></div><div class="vi" id="vi"></div></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <p class="note">Có giọng đọc tiếng Anh (nút VOICE để thêm tiếng Việt). Nếu iPhone đang để im lặng, vẫn nghe được giọng đọc · BEGIN: người xem tự bấm · AUTO PLAY: tự chạy hết để bạn quay màn hình · Chạm phụ đề để tua nhanh</p>
+</div>
+<script>
+{
+const cv=document.getElementById('cv'),c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+const $=id=>document.getElementById(id);
+const WW=240,HH=180;
+// ---------- sound
+let AC=null,soundOn=true;
+function tone(f,d=0.05,type='square',v=0.04){if(!soundOn||!AC)return;try{if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function noise(d=0.3,v=0.05){if(!soundOn||!AC)return;try{const b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=v;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start()}catch(e){}}
+$('snd').onclick=()=>{soundOn=!soundOn;$('snd').textContent=soundOn?'♪ ON':'♪ OFF';if(!soundOn)try{narr.pause()}catch(_){}};
+// ---------- pixel helpers
+const R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x|0,y|0,w|0,h|0)};
+function sky(stops){const n=stops.length-1;for(let y=0;y<HH;y++){const k=y/HH*n,i=Math.min(n-1,k|0),f=k-i;const band=Math.round(f*4)/4;
+  const a=stops[i],b=stops[i+1];const col=a.map((v,j)=>Math.round(v+(b[j]-v)*band));R(0,y,WW,1,`rgb(${col})`)}}
+function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function stars(t,n=40,seed=7,maxY=90){const r=rnd(seed);for(let i=0;i<n;i++){const x=r()*WW|0,y=r()*maxY|0,tw=Math.sin(t*2+i)>0.6;R(x,y,1,1,tw?'#fff6d0':'#8fa7a0')}}
+function hill(base,amp,freq,ph,col,top=0){c.fillStyle=col;for(let x=0;x<WW;x++){const y=base+Math.sin(x*freq+ph)*amp+Math.sin(x*freq*2.3+ph*1.7)*amp*0.4;c.fillRect(x,y|0,1,HH-(y|0))}}
+function circ(cx,cy,r,col){c.fillStyle=col;for(let y=-r;y<=r;y++){const w=Math.round(Math.sqrt(r*r-y*y));c.fillRect(cx-w|0,cy+y|0,2*w+1,1)}}
+function grass(t,y0,seed=3){const r=rnd(seed);for(let i=0;i<26;i++){const x=r()*WW|0,y=y0+r()*20|0,s=Math.round(Math.sin(t*3+i)*1);R(x,y-4,1,4,'#6f7b45');R(x+1+s,y-6,1,3,'#8a9656');R(x-1,y-3,1,3,'#5c6638')}}
+function person(x,y,shirt='#5b7fb0',hat=true){R(x,y,3,3,'#e8b48a');if(hat)R(x-1,y-1,5,1,'#3a2b20');R(x-1,y+3,5,5,shirt);R(x,y+8,1,3,'#2b2b33');R(x+2,y+8,1,3,'#2b2b33')}
+function bird(x,y,f,col='#1d2624'){R(x,y,3,1,col);if(f%2){R(x-3,y-2,3,1,col);R(x+3,y-2,3,1,col);R(x-1,y-1,1,1,col);R(x+3,y-1,1,1,col)}else{R(x-3,y+1,3,1,col);R(x+3,y+1,3,1,col)}}
+function cloud(x,y,s=1,col='#d8d0bf'){circ(x,y,4*s,col);circ(x+6*s,y-2*s,5*s,col);circ(x+13*s,y,4*s,col);R(x-3*s,y,19*s,4*s,col)}
+function flyer(x,y,prop,col='#e9dcc0'){ // Wright Flyer, side view (~44px wide)
+  R(x,y,44,2,col);R(x,y+9,44,2,col);for(let i=0;i<=44;i+=7)R(x+i,y+2,1,7,'#7a5a3a');
+  R(x+48,y+3,8,1,col);R(x+48,y+7,8,1,col);R(x+44,y+4,4,1,'#7a5a3a'); // elevator
+  R(x-9,y+2,2,8,col);R(x-7,y+5,7,1,'#7a5a3a'); // rudder
+  R(x+18,y+6,8,3,'#4a4a52');person(x+20,y+4,'#3b3b3b',false);
+  const p=prop%2;R(x+6,y+(p?1:4),1,6-(p?0:3)*1,'#cfc6b0');R(x+36,y+(p?1:4),1,6-(p?0:3),'#cfc6b0');
+  R(x+4,y+11,2,3,'#7a5a3a');R(x+38,y+11,2,3,'#7a5a3a');R(x+2,y+14,40,1,'#7a5a3a')}
+// ---------- UI helpers
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let skip=false;$('sub').addEventListener('pointerdown',e=>{skip=true;try{narr.pause()}catch(_){}});
+const VO={"For thousands of years, humans looked up at the birds…": 0, "and aspired to fly like them.": 1, "Brave inventors strapped on wings of feathers and wood…": 2, "but the idea was fundamentally flawed: human arms are far too weak.": 3, "In 1783, two French brothers sent people up in a hot-air balloon.": 4, "But a balloon is at the mercy of the wind. It cannot be steered.": 5, "In Germany, Otto Lilienthal made around 2,000 flights in gliders.": 6, "But without propulsion, every flight could only go downhill.": 7, "Meanwhile, two brothers ran a bicycle shop in Ohio.": 8, "They believed control was the crux of the problem.": 9, "In 1901 they built a wind tunnel and tested about 200 wing shapes.": 10, "A curved wing gave far more lift than a flat one.": 11, "No engine on the market was light enough, so their mechanic, Charlie Taylor, built one in six weeks.": 12, "It was lightweight yet powerful: twelve horsepower.": 13, "December 17, 1903. A freezing wind blew across the beach at Kitty Hawk.": 14, "Orville flew for 12 seconds and 120 feet. It was a pivotal moment in history.": 15, "It was the first powered, controlled flight ever made.": 16, "Today, around 100,000 flights take off every single day.": 17, "And it all began with twelve seconds on a windy beach.": 18};
+const narr=new Audio();narr.preload='auto';let viVoice=false;
+const SILENT='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tAwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAACAAABhgC7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjU0AAAAAAAAAAAAAAAAJAAAAAAAAAAAAYYoRBqpAAAAAAD/+xDEAAPAAAGkAAAAIAAANIAAAARMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQxCmDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+function unlockAudio(){try{narr.src=SILENT;narr.play().catch(()=>{})}catch(e){}try{AC&&AC.resume&&AC.resume()}catch(e){}}
+function playClip(src){return new Promise(res=>{if(!soundOn){res(0);return}let done=false;const fin=()=>{if(!done){done=true;narr.onended=null;narr.onerror=null;res(1)}};
+  narr.onended=fin;narr.onerror=fin;narr.src=src;narr.currentTime=0;const p=narr.play();if(p&&p.catch)p.catch(fin);
+  narr.onloadedmetadata=()=>{narr.onloadedmetadata=null}})}
+function clipDur(){return new Promise(r=>{if(isFinite(narr.duration)&&narr.duration>0)r(narr.duration);else{const t0=Date.now();const f=()=>{if(isFinite(narr.duration)&&narr.duration>0)r(narr.duration);else if(Date.now()-t0>1500)r(0);else setTimeout(f,50)};f()}})}
+async function typeInto(el,text,ms,blip){skip=false;const step=Math.max(12,ms/Math.max(1,text.length));for(let i=1;i<=text.length;i++){if(skip)i=text.length;el.textContent=text.slice(0,i);if(blip&&i%3===0&&!soundOn)tone(520,0.02,'square',0.015);await wait(step)}}
+async function say(en,vi){const S=$('sub');S.classList.add('on');$('en').textContent='';$('vi').textContent='';skip=false;
+  const id=VO[en];
+  if(id!=null&&soundOn){const p=playClip(`audio/en${String(id).padStart(2,'0')}.mp3`);const d=await clipDur();await typeInto($('en'),en,(d||en.length*0.06)*1000*0.92,true);
+    if(!skip)await p;else narr.pause();
+    if(viVoice){const p2=playClip(`audio/vi${String(id).padStart(2,'0')}.mp3`);const d2=await clipDur();await typeInto($('vi'),vi,(d2||2)*1000*0.92);if(!skip)await p2;else narr.pause()}
+    else await typeInto($('vi'),vi,vi.length*18);
+    skip=false;const t0=Date.now();while(Date.now()-t0<700&&!skip)await wait(50)}
+  else{await typeInto($('en'),en,en.length*32,true);await typeInto($('vi'),vi,vi.length*20);skip=false;const t0=Date.now();while(Date.now()-t0<Math.max(1300,en.length*28)&&!skip)await wait(50)}
+  skip=false}
+function label(txt,red){const L=$('label');L.textContent=txt;L.className='chip'+(red?' red':'');L.style.opacity=txt?1:0;if(txt)tone(330,0.12,'square',0.04)}
+function hint(txt){if(txt)$('sub').classList.remove('on');const H=$('hint');H.textContent=txt;H.className='chip'+(txt?' on':'')}
+function hud(txt){const H=$('hud');H.textContent=txt||'';H.style.opacity=txt?1:0}
+function vocab(en,vi){const V=$('vocab');if(!en){V.style.opacity=0;return}V.innerHTML='<b>VOCAB</b>'+en+'<small>'+vi+'</small>';V.style.opacity=1;tone(880,0.08,'triangle',0.05);setTimeout(()=>tone(1175,0.1,'triangle',0.05),90)}
+function toLogic(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*WW,(e.clientY-r.top)/r.height*HH]}
+// tap: resolves when predicate(x,y) true
+let AUTO=false;
+function tapOn(test,autoPt){return new Promise(res=>{let tm=null;if(AUTO)tm=setTimeout(()=>{$('stage').removeEventListener('pointerdown',h);const p=typeof autoPt==='function'?autoPt():(autoPt||[120,90]);lastTap=p;tone(660,0.06);res(p)},1500);const h=e=>{if(e.target.closest('.sub'))return;const[x,y]=toLogic(e);if(!test||test(x,y)){clearTimeout(tm);$('stage').removeEventListener('pointerdown',h);tone(660,0.06);res([x,y])}};$('stage').addEventListener('pointerdown',h)})}
+function hold(ms){return new Promise(res=>{const st=$('stage'),hb=$('holdbar'),bi=hb.firstElementChild;hb.style.opacity=1;let acc=0,down=false,last=0;
+  const dn=e=>{if(e.target.closest('.sub'))return;down=true;last=performance.now()};const up=()=>{down=false};
+  st.addEventListener('pointerdown',dn);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  const tick=()=>{const now=performance.now();if(AUTO&&!down){down=true;last=now}if(down){acc+=now-last;last=now;if(Math.random()<0.3)noise(0.05,0.02)}else acc=Math.max(0,acc-12);
+    world.hold=acc/ms;bi.style.width=Math.min(100,acc/ms*100)+'%';
+    if(acc>=ms){st.removeEventListener('pointerdown',dn);removeEventListener('pointerup',up);hb.style.opacity=0;world.hold=1;res()}else requestAnimationFrame(tick)};tick()})}
+// ---------- world / scenes
+const world={scene:0,t:0,hold:0};
+const SCN=[];
+function scene(draw){SCN.push(draw);return SCN.length-1}
+// 0 title: dusk dunes
+const sTitle=scene((t)=>{sky([[22,40,46],[40,66,70],[150,110,80],[226,160,90]]);stars(t,50,3,70);circ(196,40,7,'#f6edcf');circ(199,38,7,'#2c4a4c');
+  hill(118,6,0.03,1,'#5f6f62');hill(132,5,0.05,2,'#b79a6b');hill(150,4,0.04,4,'#d6bb85');grass(t,150);
+  const bx=(t*14)%300-30;bird(bx,60+Math.sin(t*3)*3,(t*6)|0,'#20302e');bird(bx-14,66+Math.sin(t*3+1)*3,(t*6+1)|0,'#20302e')});
+// 1 birds
+const B=[[60,50],[120,34],[180,58]].map(p=>({x:p[0],y:p[1],done:false,ph:Math.random()*6}));
+const sBirds=scene((t)=>{sky([[96,150,170],[150,190,196],[236,214,170]]);cloud(20,30);cloud(150,22,1.2);cloud(200,60,.8);
+  hill(130,5,0.03,0,'#9db08a');hill(146,4,0.05,3,'#d9c08d');grass(t,148);person(110,128,'#8a5a3b');person(122,128,'#5b7fb0');
+  B.forEach((b,i)=>{const x=b.x+Math.sin(t*0.8+b.ph)*14,y=b.y+Math.sin(t*1.6+b.ph)*5;b.cx=x;b.cy=y;
+    if(b.done){circ(x+1,y,6,'#ffc81e55');bird(x,y-((t*8)%6),(t*12)|0,'#2a1d16')}else bird(x,y,(t*5+i)|0,'#2a2f30')})});
+// 2 tower jumper
+const sTower=scene((t,w)=>{sky([[170,190,200],[210,206,190],[232,220,196]]);cloud(170,30);hill(150,3,0.05,1,'#8d9a6a');
+  R(40,40,36,120,'#8f8577');for(let y=44;y<160;y+=8)for(let x=40+((y/8)%2)*4;x<76;x+=8)R(x,y,7,7,'#9e9486');R(36,36,44,6,'#6f665a');for(let x=36;x<80;x+=8)R(x,30,5,6,'#6f665a');
+  R(150,146,40,10,'#d9b45a');R(154,142,32,4,'#e7c66e'); // hay
+  const p=w.jump||0;let x=56,y=26;
+  if(p>0){const k=Math.min(1,p);x=56+k*110;y=26+k*k*112-Math.sin(k*Math.PI)*24}
+  const f=((t*10)|0)%2;R(x-8,y+3+(f?-2:1),7,2,'#efe6d0');R(x+4,y+3+(f?-2:1),7,2,'#efe6d0');person(x,y,'#7a3d3d',false);
+  if(p>=1){for(let i=0;i<6;i++)R(150+i*7,138-((t*20+i*5)%10),2,2,'#e7c66e')}});
+// 3 balloon
+const sBalloon=scene((t,w)=>{sky([[110,150,190],[180,196,206],[240,214,180]]);cloud(30,40);cloud(180,25,1.1);
+  for(let i=0;i<9;i++){const x=i*28,h=20+(i*37%17);R(x,180-h-28,24,h+28,['#9a7f6a','#8b6f5c','#a88d72'][i%3]);R(x-2,180-h-32,28,5,'#5e4c44');R(x+6,180-h-20,4,5,'#f2d58a')}
+  const up=(w.hold||0)*110+(w.drift||0)*30;const bx=120+(w.drift||0)*140,by=92-up;
+  circ(bx,by,22,'#2f5fa0');for(let i=-20;i<=20;i+=8)R(bx+i,by-18+Math.abs(i)/2,3,36-Math.abs(i),'#ffc81e');circ(bx,by-14,8,'#3a6db0');
+  R(bx-10,by+18,20,4,'#2f5fa0');R(bx-8,by+22,1,9,'#5a4632');R(bx+7,by+22,1,9,'#5a4632');R(bx-8,by+31,16,7,'#8a6a3a');person(bx-4,by+24,'#7a3d3d');person(bx+2,by+24,'#3d5a7a');
+  if(w.hold>0&&w.hold<1||w.flame){const fl=(t*20|0)%2;R(bx-2,by+16-(fl?3:1),4,4,'#ff9b2e');R(bx-1,by+14-(fl?4:2),2,3,'#ffe27a')}
+  if(w.drift)for(let i=0;i<5;i++)R((t*90+i*50)%WW,40+i*22,10,1,'#ffffff99')});
+// 4 glider on dunes
+const sGlider=scene((t,w)=>{sky([[150,186,200],[200,210,200],[238,222,186]]);cloud(40,26);cloud(160,40,.9);
+  c.fillStyle='#cdb27c';for(let x=0;x<WW;x++){const y=70+x*0.42+Math.sin(x*0.05)*3;c.fillRect(x,y|0,1,HH)}hill(160,3,0.06,2,'#e0c792');
+  const g=w.glide||0;const x=30+g*170,y=58+g*72+Math.sin(g*9)*2;
+  c.fillStyle='#efe6d0';c.beginPath();c.moveTo(x-16,y);c.lineTo(x+16,y);c.lineTo(x+10,y-5);c.lineTo(x-10,y-5);c.fill();R(x+16,y-3,8,2,'#efe6d0');person(x-1,y+1,'#4f4f4f',false);
+  if(g>0&&g<1)for(let i=0;i<4;i++)R(x-30-i*12,y-2+i*2,8,1,'#ffffffaa')});
+// 5 workshop
+const sShop=scene((t)=>{R(0,0,WW,HH,'#3b2e26');for(let x=0;x<WW;x+=12)R(x,0,1,120,'#33271f');R(0,120,WW,60,'#5a4030');for(let x=0;x<WW;x+=16)R(x,120,1,60,'#4d3628');
+  R(150,20,70,40,'#bfd3d6');R(184,20,2,40,'#3b2e26');R(150,39,70,2,'#3b2e26');
+  [[30,100],[90,100]].forEach(([x,y],i)=>{const a=t*(i?2:1.3);for(const cx of[x,x+30]){circ(cx,y,11,'#22201c');circ(cx,y,9,'#3b2e26');R(cx+Math.cos(a)*7,y+Math.sin(a)*7,2,2,'#cfc6b0')}R(x,y-12,30,2,'#8f2e2e');R(x+14,y-18,2,8,'#8f2e2e');R(x+10,y-18,8,2,'#2a2a2a')});
+  R(160,104,60,4,'#7a5a3a');R(162,108,3,14,'#7a5a3a');R(214,108,3,14,'#7a5a3a');R(170,96,12,8,'#9a9a9a');circ(200,98,4,'#ffc81e');R(196,90,8,3,'#efe6d0')});
+// 6 wind tunnel
+const sTunnel=scene((t,w)=>{R(0,0,WW,HH,'#2c3a38');for(let x=0;x<WW;x+=10)R(x,0,1,130,'#26332f');R(0,130,WW,50,'#5a4030');
+  R(30,60,150,50,'#7a5a3a');R(34,64,142,42,'#1b2321');R(180,56,24,58,'#6b4a30');circ(192,85,10,'#3b2e26');const a=t*20;for(let k=0;k<3;k++){const an=a+k*2.1;R(192+Math.cos(an)*7,85+Math.sin(an)*7,3,3,'#cfc6b0')}
+  for(let i=0;i<7;i++){const x=(170-((t*120+i*23)%140));R(x,68+i*5,10,1,'#9fd3e0aa')}
+  const s=w.wing;if(s){const lift={FLAT:0.18,THICK:0.35,CURVED:0.88}[s];const lt=Math.min(lift,(t-w.wt)*0.8);
+    const yy=88-lt*14;R(80,yy+8,2,100-yy-8>0?100-(yy+8):1,'#8f8577');
+    if(s==='FLAT')R(70,yy,26,2,'#efe6d0');if(s==='THICK')R(70,yy-2,26,5,'#efe6d0');if(s==='CURVED'){R(72,yy,22,1,'#efe6d0');R(70,yy+1,3,1,'#efe6d0');R(93,yy+1,3,1,'#efe6d0');R(74,yy-1,18,1,'#efe6d0')}
+    R(130,140,90,12,'#1b2321');R(132,142,86*lt,8,lt>0.7?'#4caf50':'#e0533f')}
+  else{R(130,140,90,12,'#1b2321')}
+  c.font='7px Silkscreen, monospace';c.textBaseline='middle';
+  ['FLAT','THICK','CURVED'].forEach((n,i)=>{R(14+i*36,148,32,12,w.wing===n?'#ffc81e':'#efe2c2');c.fillStyle='#2b2418';c.fillText(n,16+i*36,154.5)});
+  c.fillStyle='#efe2c2';c.fillText('LIFT',132,136)});
+// 7 engine
+const sEngine=scene((t,w)=>{R(0,0,WW,HH,'#30302c');for(let x=0;x<WW;x+=14)R(x,0,1,120,'#2a2a26');R(0,120,WW,60,'#4b3a2c');
+  R(60,120,120,6,'#7a5a3a');R(80,70,70,50,'#55585e');for(let i=0;i<4;i++){const run=w.run?Math.sin(t*30+i*1.6)*3:0;R(86+i*16,56+run,10,16,'#7c8088');R(88+i*16,52+run,6,4,'#9ea2aa')}
+  R(150,88,26,4,'#3a3a3a');const a=w.run?t*40:(w.crank||0)*1.2;for(const px of[180]){R(px,92,2,2,'#222');R(px-1+Math.cos(a)*1,92-22*Math.abs(Math.sin(a))-0,3,22*Math.abs(Math.sin(a))+1,'#cfc6b0');R(px-1+Math.cos(a)*1,94,3,22*Math.abs(Math.cos(a))+1,'#cfc6b0')}
+  if(w.run)for(let i=0;i<6;i++){const k=(t*1.5+i/6)%1;circ(96+i*8,50-k*40,2+k*4,`rgba(200,200,200,${0.5-k*0.5})`)}
+  person(36,100,'#6a6a6a')});
+// 8 first flight
+const sFlight=scene((t,w)=>{sky([[150,160,170],[186,190,190],[210,206,196]]);for(let i=0;i<5;i++)R((t*60+i*61)%WW,30+i*20,14,1,'#ffffffaa');
+  hill(118,3,0.02,0,'#8a8f84');c.fillStyle='#d8c79b';c.fillRect(0,130,WW,50);for(let i=0;i<30;i++)R((i*37)%WW,134+(i*13)%40,3,1,'#c2ae80');
+  R(10,128,150,2,'#6b4a30');for(let x=10;x<160;x+=10)R(x,128,2,4,'#4d3628'); // launch rail
+  const k=w.fly||0;const x=20+k*170,y=110-Math.min(1,k*3)*14-Math.sin(k*6)*2;flyer(x,y,(t*20)|0);
+  person(30,116,'#3b3b3b');person(48,116,'#5b7fb0');if(k>0.2){R(52,112,4,4,'#222');}
+  if(k>0&&k<1)for(let i=0;i<5;i++)R(x-14-i*10,y+5+i,6,1,'#ffffff')});
+// 9 today
+const sToday=scene((t)=>{sky([[40,90,150],[110,160,210],[210,220,230]]);for(let i=0;i<7;i++){const x=((t*(18+i*4)+i*70)%330)-50,y=20+i*16;R(x-60,y+1,60,1,'#ffffffaa');R(x,y,14,2,'#f4f4f4');R(x+4,y-2,3,6,'#f4f4f4');R(x+12,y-1,2,2,'#f4f4f4')}
+  hill(140,4,0.04,1,'#5f7a6a');for(let i=0;i<12;i++)R(i*20+4,146-(i*7%10),12,34,'#3d4f5a');R(0,160,WW,20,'#2c3a40');
+  R(150,150,60,4,'#9aa');circ(205,150,4,'#ffc81e')});
+const sQuiz=scene((t)=>{R(0,0,WW,HH,'#22302e');stars(t,40,9,180)});
+// ---------- render loop
+let T0=performance.now();
+function frame(now){world.t=(now-T0)/1000;SCN[world.scene](world.t,world);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const N=10;$('dots').innerHTML=Array.from({length:N},()=>'<i></i>').join('');
+function go(i,p){world.scene=i;Object.assign(world,{hold:0,jump:0,drift:0,flame:0,glide:0,wing:null,run:0,crank:0,fly:0});label('');hint('');hud('');vocab();
+  if(p!=null)[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k<=p))}
+function anim(key,dur){return new Promise(res=>{const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/dur);world[key]=k;k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+// ---------- story
+let running=false;
+async function story(){if(running)return;running=true;$('title').style.display='none';
+  go(sBirds,0);await say('For thousands of years, humans looked up at the birds…','Hàng nghìn năm, con người ngước nhìn những cánh chim…');
+  vocab('aspire to','khao khát đạt được');await say('and aspired to fly like them.','và khao khát được bay như chúng.');vocab();
+  hint('▼ TAP THE 3 BIRDS');let n=0;while(n<3){await tapOn((x,y)=>B.some(b=>!b.done&&Math.hypot(b.cx-x,b.cy-y)<14),()=>{const b=B.find(b=>!b.done);return[b.cx,b.cy]});const b=B.filter(b=>!b.done).sort((a,b2)=>0)[0];
+    for(const bb of B)if(!bb.done&&Math.hypot(bb.cx-lastTap[0],bb.cy-lastTap[1])<14){bb.done=true;break}n=B.filter(b=>b.done).length;tone(700+n*120,0.1,'triangle',0.05)}
+  hint('');await wait(500);
+  go(sTower,1);label('1500s · FEATHER WINGS');await say('Brave inventors strapped on wings of feathers and wood…','Những nhà phát minh gan dạ buộc lên người đôi cánh bằng lông vũ và gỗ…');
+  hint('▼ TAP THE TOWER TO JUMP');await tapOn((x,y)=>x>30&&x<90&&y<160);hint('');tone(300,0.3,'sawtooth',0.03);await anim('jump',1600);noise(0.4,0.08);label('TOO HEAVY — FELL!',true);
+  vocab('fundamentally flawed','sai lầm từ gốc');await say('but the idea was fundamentally flawed: human arms are far too weak.','nhưng ý tưởng sai từ gốc: cánh tay con người quá yếu.');vocab();
+  go(sBalloon,2);label('PARIS · 1783');await say('In 1783, two French brothers sent people up in a hot-air balloon.','Năm 1783, hai anh em người Pháp đưa người bay lên bằng khinh khí cầu.');
+  hint('▼ PRESS AND HOLD TO HEAT THE AIR');await hold(1800);hint('');world.flame=1;label('BALLOON — CAN\'T STEER',true);anim('drift',3500);
+  vocab('at the mercy of','phụ thuộc hoàn toàn vào');await say('But a balloon is at the mercy of the wind. It cannot be steered.','Nhưng khinh khí cầu phụ thuộc hoàn toàn vào gió. Nó không thể điều khiển.');vocab();
+  go(sGlider,3);label('GERMANY · 1890s');await say('In Germany, Otto Lilienthal made around 2,000 flights in gliders.','Ở Đức, Otto Lilienthal đã bay khoảng 2.000 lần bằng tàu lượn.');
+  hint('▼ TAP TO LAUNCH THE GLIDER');await tapOn();hint('');noise(0.6,0.03);await anim('glide',2600);label('GLIDER — NO ENGINE',true);
+  vocab('propulsion','lực đẩy');await say('But without propulsion, every flight could only go downhill.','Nhưng không có lực đẩy, mọi chuyến bay chỉ có thể lượn xuống dốc.');vocab();
+  go(sShop,4);label('DAYTON, OHIO · 1899');await say('Meanwhile, two brothers ran a bicycle shop in Ohio.','Trong khi đó, hai anh em mở một tiệm xe đạp ở Ohio.');
+  const card=$('card');card.innerHTML=`<h3>WILBUR &amp; ORVILLE WRIGHT</h3><div class="meta">AMERICAN INVENTORS · 1867–1912 · 1871–1948</div><dl>
+   <dt>WORK</dt><dd>Built and repaired bicycles in Dayton, Ohio. No university degree.</dd>
+   <dt>BELIEF</dt><dd>Others focused on engines. The brothers thought the real problem was <em>control</em>: how to balance and steer in the air.</dd>
+   <dt>METHOD</dt><dd>Careful tests, written notes, one problem at a time.</dd>
+   <dt>BEST KNOWN FOR</dt><dd><em>??? — play on to find out.</em></dd></dl>`;card.classList.add('on');
+  vocab('the crux of the problem','mấu chốt của vấn đề');await say('They believed control was the crux of the problem.','Họ tin rằng khả năng điều khiển mới là mấu chốt của vấn đề.');vocab();
+  hint('▼ TAP TO CONTINUE');await tapOn();hint('');card.classList.remove('on');
+  go(sTunnel,5);label('WIND TUNNEL · 1901');await say('In 1901 they built a wind tunnel and tested about 200 wing shapes.','Năm 1901, họ tự làm một đường hầm gió và thử khoảng 200 kiểu cánh.');
+  hint('▼ CHOOSE A WING: FLAT · THICK · CURVED');
+  while(true){const [x,y]=await tapOn((x,y)=>y>144&&x>10&&x<124,()=>[world.wing?96:24,154]);const i=Math.min(2,Math.max(0,((x-14)/36)|0));world.wing=['FLAT','THICK','CURVED'][i];world.wt=world.t;hud('TESTING '+world.wing);
+    await wait(1500);if(world.wing==='CURVED'){hud('LIFT 88% ✓');tone(880,0.2,'triangle',0.06);break}hud('LIFT LOW — TRY AGAIN');tone(200,0.25,'square',0.04)}
+  hint('');vocab('lift','lực nâng');await say('A curved wing gave far more lift than a flat one.','Cánh cong tạo lực nâng mạnh hơn nhiều so với cánh phẳng.');vocab();hud('');
+  go(sEngine,6);label('NO ENGINE LIGHT ENOUGH');await say('No engine on the market was light enough, so their mechanic, Charlie Taylor, built one in six weeks.','Không có động cơ nào đủ nhẹ, nên thợ máy Charlie Taylor tự chế một cái trong sáu tuần.');
+  hint('▼ TAP 3 TIMES TO CRANK THE ENGINE');for(let i=1;i<=3;i++){await tapOn();world.crank=i;tone(150+i*40,0.12,'square',0.05)}world.run=1;hint('');noise(0.8,0.05);label('12 HORSEPOWER');
+  vocab('lightweight yet powerful','nhẹ mà vẫn mạnh');await say('It was lightweight yet powerful: twelve horsepower.','Nó nhẹ mà vẫn mạnh: mười hai mã lực.');vocab();
+  go(sFlight,7);label('KITTY HAWK · DEC 17, 1903');await say('December 17, 1903. A freezing wind blew across the beach at Kitty Hawk.','Ngày 17 tháng 12 năm 1903. Gió lạnh buốt thổi qua bãi biển Kitty Hawk.');
+  hint('▼ PRESS AND HOLD TO FLY');hud('TIME 0s · 0 FT');
+  await new Promise(res=>{let acc=0,down=false,last=0;const st=$('stage');const dn=e=>{if(e.target.closest('.sub'))return;down=true;last=performance.now()};const up=()=>down=false;
+    st.addEventListener('pointerdown',dn);addEventListener('pointerup',up);
+    const f=()=>{const now=performance.now();if(AUTO&&!down){down=true;last=now}if(down){acc+=now-last;last=now;if(Math.random()<0.25)tone(90+Math.random()*30,0.05,'sawtooth',0.03)}const k=Math.min(1,acc/6000);world.fly=k;hud(`TIME ${Math.round(k*12)}s · ${Math.round(k*120)} FT`);
+      if(k>=1){st.removeEventListener('pointerdown',dn);removeEventListener('pointerup',up);res()}else requestAnimationFrame(f)};f()});
+  hint('');label('FIRST POWERED FLIGHT!');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,0.18,'triangle',0.06),i*140));
+  vocab('a pivotal moment','khoảnh khắc mang tính bước ngoặt');await say('Orville flew for 12 seconds and 120 feet. It was a pivotal moment in history.','Orville bay được 12 giây, xa 120 feet. Đó là khoảnh khắc bước ngoặt của lịch sử.');vocab();
+  await say('It was the first powered, controlled flight ever made.','Đó là chuyến bay có động cơ và có điều khiển đầu tiên của loài người.');
+  go(sToday,8);label('TODAY');await say('Today, around 100,000 flights take off every single day.','Ngày nay, mỗi ngày có khoảng 100.000 chuyến bay cất cánh.');
+  await say('And it all began with twelve seconds on a windy beach.','Và tất cả bắt đầu từ mười hai giây trên một bãi biển lộng gió.');
+  $('sub').classList.remove('on');go(sQuiz,9);quiz();running=false}
+let lastTap=[0,0];$('stage').addEventListener('pointerdown',e=>{lastTap=toLogic(e)},true);
+// ---------- quiz
+const QS=[['The hot-air balloon of 1783 could be steered easily.','FALSE','“It cannot be steered.” — khinh khí cầu không thể điều khiển.'],
+ ['Otto Lilienthal made around 2,000 glider flights.','TRUE','“…made around 2,000 flights in gliders.”'],
+ ['Orville felt nervous before the first flight.','NOT GIVEN','Câu chuyện không nhắc đến cảm xúc của Orville.'],
+ ['The Wrights bought their engine from a car company.','FALSE','Thợ máy Charlie Taylor tự chế động cơ.'],
+ ['The first powered flight lasted 12 seconds.','TRUE','“Orville flew for 12 seconds and 120 feet.”']];
+const VOC=[['aspire to','khao khát'],['fundamentally flawed','sai lầm từ gốc'],['at the mercy of','phụ thuộc vào'],['propulsion','lực đẩy'],['the crux of the problem','mấu chốt vấn đề'],['lift','lực nâng'],['lightweight yet powerful','nhẹ mà mạnh'],['a pivotal moment','bước ngoặt']];
+function quiz(){const Q=$('quiz');let score=0,done=0;
+  Q.innerHTML='<h3>IELTS READING · T / F / NG</h3><div class="meta">Chọn TRUE, FALSE hoặc NOT GIVEN theo câu chuyện bạn vừa xem.</div>'+QS.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${['TRUE','FALSE','NOT GIVEN'].map(o=>`<button class="choice" data-o="${o}">${o}</button>`).join('')}</div><div class="why"></div></div>`).join('')+'<div id="res"></div>';
+  Q.classList.add('on');
+  if(AUTO)QS.forEach((q,i)=>setTimeout(()=>{const el=Q.querySelector(`.q[data-i="${i}"]`);el.querySelector(`.choice[data-o="${q[1]}"]`).click()},1500+i*2200));
+  Q.querySelectorAll('.q').forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b||el.dataset.done)return;const q=QS[+el.dataset.i];el.dataset.done=1;done++;
+    const ok=b.dataset.o===q[1];if(ok){score++;tone(880,0.15,'triangle',0.06)}else tone(180,0.25,'square',0.04);
+    el.querySelectorAll('.choice').forEach(x=>{if(x.dataset.o===q[1])x.classList.add('ok');else if(x===b)x.classList.add('no')});el.querySelector('.why').textContent=q[2];
+    if(done===QS.length)setTimeout(()=>endCard(score),900)}))}
+function endCard(score){const Q=$('quiz');Q.scrollTop=0;Q.innerHTML=`<div class="end"><h3>BẠN ĐÚNG ${score}/5</h3><div class="meta">VOCAB TRONG BÀI</div><div class="vlist">${VOC.map(v=>`<div><b>${v[0]}</b> — ${v[1]}</div>`).join('')}</div>
+  <div class="brand"><b>Ms. Uyên</b>IELTS TINH GỌN TỰ NHIÊN<br>Test trình độ · Lộ trình 1-1 · Học online<br><b>Zalo 0344 755 430</b></div>
+  <div><button class="btn" id="again">↺ PLAY AGAIN</button></div></div>`;$('again').onclick=restart;[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,0.2,'triangle',0.06),i*150))}
+function restart(){location.hash='';location.reload()}
+$('restart').onclick=restart;
+$('lang').onclick=()=>{viVoice=!viVoice;$('lang').textContent=viVoice?'VOICE: EN+VI':'VOICE: EN'};
+function start(e){e.stopPropagation();unlockAudio();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(_){}tone(660,0.1);story()}
+$('begin').addEventListener('click',start);$('auto').addEventListener('click',e=>{AUTO=true;start(e)});
+go(sTitle);
+}
+</script>
+</body>
+</html>
