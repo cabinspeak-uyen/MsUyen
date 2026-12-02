@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện Speaking Part 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful arcade coach — loud, chunky, rewarding, still readable on a phone.
+   IDEA: a level-select game: 4 worlds (topics) × 4 stages (question types), stars + XP.
+   PICTURE: the stage itself — mascot examiner asking in a speech bubble, energy-bar timer, power-up phrases.
+   COLOUR and TYPE: Ms Uyên yellow world, black outlines with hard shadows, one colour per world; Baloo 2 + Be Vietnam Pro.
+   LAYOUT: HUD bar, world cards, stage path, battle card, result panel with stars, then AI coach notes. */
+:root{color-scheme:light dark;--y:#FFC82C;--bg:light-dark(#FFC82C,#1b180f);--dot:light-dark(#f2b500,#2a2516);--card:light-dark(#fff,#272317);--soft:light-dark(#fff7dc,#332d1c);--ink:light-dark(#17150f,#f7f1df);--edge:light-dark(#17150f,#0b0a06);--mute:light-dark(#5e5642,#bdb397);--ok:#22b45e;--bad:#e5484d;--w:#22b45e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 2px,transparent 2.5px) 0 0/22px 22px;color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:14px max(3vw,12px) 40px}
+.g{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;line-height:1.05}
+.box{background:var(--card);border:3px solid var(--edge);border-radius:20px;box-shadow:0 6px 0 var(--edge)}
+/* HUD */
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;margin-bottom:16px}
+.hud .brand{font-size:13px;font-weight:600;color:var(--mute);line-height:1.2}
+.hud .brand b{display:block;font-family:"Baloo 2";font-size:20px;color:var(--ink)}
+.pill{display:flex;align-items:center;gap:6px;background:var(--soft);border:2px solid var(--edge);border-radius:999px;padding:4px 12px;font-weight:800;white-space:nowrap}
+.pill svg{width:20px;height:20px}
+.hud .sp{flex:1}
+.rank{font-size:13px;color:var(--mute);font-weight:600}
+.xpbar{width:120px;height:10px;border-radius:99px;background:var(--soft);border:2px solid var(--edge);overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--ok);width:0}
+.fr{display:flex;gap:4px;background:var(--soft);border:2px solid var(--edge);border-radius:12px;padding:3px}
+.fb{border:0;background:none;font:800 14px "Baloo 2",sans-serif;padding:6px 10px;border-radius:9px;cursor:pointer;color:var(--ink);min-height:36px}
+.fb[aria-pressed=true]{background:var(--edge);color:var(--y)}
+/* worlds */
+h2{font-size:clamp(24px,4vw,32px);margin:6px 0 10px;color:#17150f}
+:root[data-theme=dark] h2{color:var(--y)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:var(--y)}}
+.worlds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.wd{position:relative;text-align:left;cursor:pointer;padding:12px 12px 10px;color:#fff;background:var(--c);border:3px solid var(--edge);border-radius:18px;box-shadow:0 6px 0 var(--edge);font-family:inherit;transition:transform .12s}
+.wd:hover{transform:translateY(-2px)}
+.wd[aria-pressed=true]{outline:4px solid var(--card);outline-offset:-9px}
+.wd svg.ic{width:44px;height:44px;display:block;margin-bottom:4px}
+.wd .g{font-size:20px;display:block}
+.wd small{display:block;font-size:13px;opacity:.95}
+.wd .st{margin-top:6px;font-weight:800;font-size:14px;background:rgba(0,0,0,.22);display:inline-block;border-radius:99px;padding:1px 9px}
+/* path */
+.path{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 18px;padding:14px 10px}
+.path::before{content:"";position:absolute;left:12%;right:12%;top:46px;border-top:5px dashed var(--edge);opacity:.55}
+.node{position:relative;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit;color:#17150f}
+:root[data-theme=dark] .node{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .node{color:var(--ink)}}
+.node .c{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:4px solid var(--edge);box-shadow:0 5px 0 var(--edge);font:800 26px "Baloo 2"}
+.node.on .c{background:var(--wc);color:#fff;transform:scale(1.12)}
+.node .n{font-weight:800;font-size:14px;text-align:center;line-height:1.2}
+.stars{display:flex;gap:1px}.stars svg{width:16px;height:16px}
+/* battle */
+.battle{padding:clamp(16px,3vw,26px);margin-bottom:18px}
+.top{display:flex;gap:14px;align-items:flex-start}
+.mascot{flex:none;width:clamp(78px,14vw,112px)}
+.bubble{position:relative;flex:1;background:var(--soft);border:3px solid var(--edge);border-radius:18px;padding:12px 16px}
+.bubble::before{content:"";position:absolute;left:-14px;top:26px;border:12px solid transparent;border-right-color:var(--edge);border-left:0}
+.tag{display:inline-block;font:800 13px "Be Vietnam Pro";color:#fff;background:var(--wc);border:2px solid var(--edge);border-radius:99px;padding:2px 10px}
+.q{font-size:clamp(21px,3.8vw,29px);margin:8px 0 6px;text-wrap:balance}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button.b{font:800 16px "Baloo 2",sans-serif;min-height:46px;padding:8px 18px;border-radius:14px;border:3px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--edge);transition:transform .08s,box-shadow .08s}
+button.b:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
+button.b.sm{min-height:38px;font-size:14px;padding:4px 12px;box-shadow:0 3px 0 var(--edge)}
+button.b.go{background:var(--ok);color:#fff}
+button.b.red{background:var(--bad);color:#fff}
+button.b.yl{background:var(--y);color:#17150f}
+button:focus-visible,textarea:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.energy{margin:18px 0 6px;display:flex;align-items:center;gap:10px}
+.bar{position:relative;flex:1;height:26px;border:3px solid var(--edge);border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(-45deg,var(--wc) 0 12px,color-mix(in srgb,var(--wc) 80%,#fff) 12px 24px)}
+.bar .z{position:absolute;top:0;bottom:0;left:66.6%;right:0;border-left:3px dashed var(--edge);background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.bar span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:800 12px "Be Vietnam Pro";color:var(--ink)}
+.tnum{font:800 24px "Baloo 2";font-variant-numeric:tabular-nums;min-width:58px;text-align:right;white-space:nowrap}
+textarea{width:100%;min-height:150px;margin:10px 0 4px;padding:14px;border-radius:16px;border:3px solid var(--edge);background:var(--soft);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",sans-serif;resize:vertical}
+.live{font-size:14px;color:var(--mute);font-style:italic;min-height:1.3em}
+.hint{font-size:13px;color:var(--mute);margin:0 0 10px}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+.mic.on{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.pw{margin-top:16px}
+.pw h3{font:800 18px "Baloo 2";margin:0 0 6px}
+.pws{display:flex;flex-wrap:wrap;gap:6px}
+.pu{border:2px solid var(--edge);border-radius:12px;padding:4px 10px;font:600 14px "Be Vietnam Pro";background:var(--soft);color:var(--mute);cursor:pointer;min-height:34px}
+.pu.got{background:var(--ok);color:#fff}
+.pu.got::before{content:"⚡ "}
+.pmean{font-size:14px;min-height:1.4em;margin-top:6px;color:var(--mute)}
+/* result */
+.res{padding:clamp(16px,3vw,26px);margin-bottom:18px;text-align:center}
+.res .g.big{font-size:clamp(34px,7vw,52px);margin:4px 0}
+.bigstars{display:flex;justify-content:center;gap:10px;margin:6px 0}
+.bigstars svg{width:clamp(56px,12vw,78px);height:auto;transform:scale(0)}
+.bigstars svg.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{to{transform:scale(1)}}
+.xpgain{display:inline-block;font:800 22px "Baloo 2";background:var(--y);color:#17150f;border:3px solid var(--edge);border-radius:99px;padding:2px 16px;margin:4px 0 12px}
+.missions{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px;text-align:left}
+.missions li{border:2px solid var(--edge);border-radius:14px;padding:8px 12px 8px 44px;position:relative;background:var(--soft);font-weight:600;font-size:15px}
+.missions li::before{position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;border:2px solid var(--edge)}
+.missions li.y::before{content:"✓";background:var(--ok)}.missions li.n::before{content:"✗";background:var(--bad)}
+.missions small{display:block;font-weight:400;color:var(--mute)}
+.warn{text-align:left;border:2px solid var(--bad);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:15px;background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.coach{text-align:left;margin-top:14px;padding:16px 18px}
+.coach>.g{font-size:22px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.ai h4{margin:14px 0 4px;font:800 18px "Baloo 2"}.ai h4:first-child{margin-top:0}
+.ai ul{margin:4px 0;padding-left:20px}.ai p{margin:6px 0}
+.ref{padding:14px 16px}
+details{border-top:2px dashed var(--edge)}details:first-child{border-top:0}
+summary{cursor:pointer;font:800 17px "Baloo 2";padding:8px 0;min-height:40px}
+.model p{margin:6px 0}.model i{font-style:normal;font-weight:800;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--wc);color:#fff;margin-right:8px;border:2px solid var(--edge)}
+footer{text-align:center;font-size:14px;font-weight:600;color:#17150f;padding:6px 16px 30px}
+:root[data-theme=dark] footer{color:var(--mute)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) footer{color:var(--mute)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+@media(max-width:700px){.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.xpbar{width:80px}}
+@media(max-width:520px){.top{flex-direction:column;align-items:center}.bubble::before{display:none}.node .c{width:50px;height:50px;font-size:20px}.path::before{top:38px}.node .n{font-size:12px}.hud .sp{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bigstars svg{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" stroke="#17150f" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="wrap">
+  <div class="hud box">
+    <div class="brand"><b>Part 3 Quest</b>Ms Uyên · IELTS Tinh Gọn Tự Nhiên</div>
+    <div class="sp"></div>
+    <div class="pill" title="Tổng sao"><svg><use href="#star" fill="#FFC82C"/></svg><span id="hstar">0</span>/48</div>
+    <div class="pill" title="Chuỗi ngày luyện">🔥 <span id="hstreak">0</span></div>
+    <div><div class="pill" style="padding:2px 10px">XP <span id="hxp">0</span></div></div>
+    <div><div class="rank" id="rank"></div><div class="xpbar"><i id="xpb"></i></div></div>
+    <div class="fr" role="group" aria-label="Khung trả lời"><button class="fb" data-f="area" aria-pressed="true">A.R.E.A</button><button class="fb" data-f="orec" aria-pressed="false">O.R.E.C</button></div>
+  </div>
+
+  <h2 class="g">Chọn thế giới</h2>
+  <div class="worlds" id="worlds"></div>
+
+  <div class="path" id="path"></div>
+
+  <div class="battle box" id="battle">
+    <div class="top">
+      <svg class="mascot" viewBox="0 0 120 130" aria-hidden="true">
+        <ellipse cx="60" cy="124" rx="34" ry="5" fill="#000" opacity=".18"/>
+        <rect x="52" y="92" width="16" height="22" rx="4" fill="#17150f"/>
+        <rect x="36" y="110" width="48" height="10" rx="5" fill="#17150f"/>
+        <circle cx="60" cy="54" r="44" fill="#FFC82C" stroke="#17150f" stroke-width="5"/>
+        <path d="M24 50a36 36 0 0 1 72 0" fill="none" stroke="#17150f" stroke-width="7" stroke-linecap="round"/>
+        <rect x="14" y="44" width="16" height="26" rx="7" fill="var(--wc)" stroke="#17150f" stroke-width="4"/>
+        <rect x="90" y="44" width="16" height="26" rx="7" fill="var(--wc)" stroke="#17150f" stroke-width="4"/>
+        <ellipse cx="45" cy="58" rx="6" ry="8" fill="#17150f"/><ellipse cx="75" cy="58" rx="6" ry="8" fill="#17150f"/>
+        <circle cx="47" cy="55" r="2.2" fill="#fff"/><circle cx="77" cy="55" r="2.2" fill="#fff"/>
+        <path d="M48 76q12 10 24 0" fill="none" stroke="#17150f" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="34" cy="72" r="5" fill="#ff8f7a" opacity=".7"/><circle cx="86" cy="72" r="5" fill="#ff8f7a" opacity=".7"/>
+      </svg>
+      <div class="bubble">
+        <span class="tag" id="qtype"></span>
+        <div class="q g" id="q"></div>
+        <div class="mini"><button class="b sm" id="listen" hidden>🔊 Nghe câu hỏi</button><button class="b sm" id="other">🎲 Đổi câu khác</button></div>
+      </div>
+    </div>
+
+    <div class="energy"><div class="bar" aria-hidden="true"><i id="bar"></i><div class="z"></div><span>30–45s</span></div><div class="tnum" id="tnum">0:45</div></div>
+    <div class="act"><button class="b yl" id="start">▶ Bắt đầu nói</button><button class="b mic" id="mic" hidden>🎤 Nói</button></div>
+
+    <label for="ans" class="sr" style="position:absolute;left:-9999px">Câu trả lời</label>
+    <textarea id="ans" placeholder="Bấm 🎤 để nói, hoặc chạm vào đây rồi bấm micro trên bàn phím điện thoại để nói tiếng Anh…"></textarea>
+    <div class="live" id="live"></div>
+    <p class="hint" id="mhint">Mẹo: trên điện thoại, bấm biểu tượng 🎤 trên bàn phím (chọn tiếng Anh) để nói thay vì gõ.</p>
+    <div class="act"><button class="b go" id="submit">⚔ Nộp bài &amp; chấm điểm</button><button class="b" id="clear">Xóa</button></div>
+
+    <div class="pw"><h3>Vật phẩm Band 8+ · thu thập ít nhất 2 cụm</h3><div class="pws" id="pws"></div><div class="pmean" id="pmean">Chạm vào một cụm để xem nghĩa.</div></div>
+  </div>
+
+  <div class="res box" id="res" hidden>
+    <div class="bigstars" id="bigstars"></div>
+    <div class="g big" id="bandv"></div>
+    <div class="xpgain" id="xpgain"></div>
+    <p id="bandt" style="margin:0 0 8px;font-weight:600"></p>
+    <ul class="missions" id="missions"></ul>
+    <div id="warns"></div>
+    <div class="coach box" id="coach" hidden><div class="g">🎓 Huấn luyện viên nhận xét</div><div class="ai" id="ai"></div></div>
+    <div class="act" style="justify-content:center;margin-top:16px"><button class="b" id="again">↺ Chơi lại màn này</button><button class="b go" id="next">Màn tiếp theo →</button></div>
+  </div>
+
+  <div class="ref box">
+    <details id="dmodel"><summary>📜 Bài mẫu <span id="fname2">A.R.E.A</span> cùng dạng câu hỏi</summary><div class="model" id="model"></div></details>
+    <details><summary>🗺 Luật chơi</summary><p>Mỗi màn: nói 4–6 câu trong 30–45 giây theo khung <b id="fname">A.R.E.A</b> (<span id="fdesc"></span>). Hoàn thành 6 nhiệm vụ trong checklist của cô Uyên: 5–6 nhiệm vụ được ★★★ (≈ Band 7+), 3–4 được ★★ (≈ Band 6.0–6.5), dưới 3 thì nói lại. XP: +10 mỗi nhiệm vụ, +15 mỗi vật phẩm Band 8, +20 khi đạt 3 sao. Sao và XP được lưu trên máy của bạn.</p></details>
+  </div>
+</div>
+<footer>Ms. Uyên – IELTS TINH GỌN TỰ NHIÊN · Zalo: 0344 755 430</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TYPES=[["Opinion","Quan điểm"],["Comparison","So sánh"],["Solution","Giải pháp"],["Prediction","Dự đoán"]];
+const T={
+env:{name:"Environment",vi:"Môi trường",
+ qs:[["Do you think individuals can really make a difference in tackling climate change?","Should plastic bags be banned completely?","Should businesses be fined for using too much plastic packaging?"],
+     ["How have people’s attitudes towards the environment changed compared to the past?","How has the weather in your hometown changed over the last ten years?","Do young people care more about the environment than older people?"],
+     ["What can governments do to reduce air pollution in big cities?","What can schools do to raise students’ awareness of environmental issues?"],
+     ["Do you think climate change will affect the way we live in the future?","Will electric vehicles replace motorbikes in Vietnam in the future?"]],
+ model:[["To some extent, yes, but I’d say individual action alone isn’t enough to tackle climate change.","The main reason is that the bulk of carbon emissions comes from industry and energy production, which ordinary people have little control over.","Take Vietnam as an example: lots of young people now carry reusable bottles, which is great, but it’s a drop in the ocean compared with emissions from coal-fired power plants.","That said, individual choices do send a signal to businesses – when enough consumers go green, companies are forced to follow suit."],
+  ["I’d say people have become far more environmentally conscious than they were a generation ago.","This is largely because social media has helped raise public awareness – we see floods and heatwaves on our feeds almost every day.","Just ten years ago, plastic bags were handed out without a second thought, whereas nowadays many supermarkets in Ho Chi Minh City wrap vegetables in banana leaves instead.","However, awareness doesn’t always translate into action – plenty of people talk the talk but don’t walk the walk."],
+  ["I think the most effective solution would be to invest heavily in public transport.","If people have a fast, affordable alternative, they’ll rely far less on motorbikes, which are a major source of air pollution – and it’s an easy way to reduce their carbon footprint.","For instance, since the first metro line opened in Ho Chi Minh City, quite a few commuters have swapped their motorbikes for the train.","On top of that, governments could impose strict regulations on vehicle emissions, although this has to go hand in hand with better transport, or people will simply have no other option."],
+  ["Absolutely – I can imagine it reshaping almost every aspect of our daily lives.","As extreme weather becomes the norm, people are likely to have no choice but to change how they work, travel and even where they live.","In the Mekong Delta, for example, rising sea levels and saltwater intrusion are already pushing some farmers to grow salt-tolerant crops or move to the cities.","On the bright side, the shift towards renewable energy sources should create plenty of green jobs, so it won’t all be doom and gloom."]],
+ ph:[["tackle climate change","giải quyết biến đổi khí hậu","tackl\\w* climate change"],["reduce your carbon footprint","giảm lượng khí thải cá nhân","carbon footprint"],["a throwaway culture","lối sống dùng xong vứt","throwaway culture"],["renewable energy sources","nguồn năng lượng tái tạo","renewable energy"],["impose strict regulations on","áp quy định nghiêm ngặt lên","(strict|stricter|tough) regulations?"],["raise public awareness of","nâng cao nhận thức cộng đồng","rais\\w* (public )?awareness"],["a drop in the ocean","muối bỏ bể","drop in the ocean"],["go green","chuyển sang lối sống xanh","(go|goes|going|went|gone) green"],["follow suit","làm theo, noi gương","follow\\w* suit"],["talk the talk but not walk the walk","nói mà không làm","walk the walk"],["cause irreversible damage","gây thiệt hại không thể đảo ngược","irreversible damage"],["greenwashing","“tẩy xanh”","greenwash"]]},
+skills:{name:"Skills & Learning",vi:"Kỹ năng & Học tập",
+ qs:[["Do you think practical skills are more important than academic knowledge?","Is it better to learn a skill from a teacher or by yourself?","Should schools teach life skills like cooking and managing money?"],
+     ["How is the way people learn new skills today different from the past?","Do children learn new skills faster than adults?","Is it easier to learn a skill online or in a classroom?"],
+     ["How can schools help students develop more practical skills?","What can companies do to help employees learn new skills?"],
+     ["Will AI change the way people learn new skills in the future?","What skills will be most important for young people in 20 years?"]],
+ model:[["I’d say both matter, but practical skills are becoming more valuable in today’s job market.","This is largely because employers want staff who can hit the ground running rather than just quote theories from a textbook.","Take hospitality in Vietnam as an example: a graduate with real customer-service experience often gets hired faster than one with top grades alone.","That said, academic knowledge lays the foundation – nobody becomes a good engineer or doctor through hands-on practice alone."],
+  ["Compared to a generation ago, learning a new skill has become far more accessible.","The main reason is the internet – you no longer need a teacher in the same room, so you can learn at your own pace.","Back then, my parents had to pay for evening classes to learn English, whereas nowadays young people pick up phrases from YouTube and TikTok for free.","However, it’s easy to lose motivation without a teacher, so many people never really stick with it."],
+  ["One practical solution would be to bring more project-based learning into the classroom.","When students tackle real problems in teams, they develop problem-solving skills and teamwork that textbooks simply can’t teach.","For instance, some high schools in Vietnam now run STEM and start-up competitions, where students design a product and pitch it to judges.","On top of that, schools could partner with local businesses to offer short internships, although this would need careful supervision to be worthwhile."],
+  ["There’s a good chance AI will transform how we learn, especially language and digital skills.","AI tutors can give instant feedback around the clock, so learners can practise far more than they could with a human teacher alone.","Even now, many students use chatbots to check their essays or practise speaking, which would have been unthinkable just a few years ago.","On the other hand, I doubt AI will fully replace teachers, because motivation and encouragement are just as important as information."]],
+ ph:[["acquire a new skill","tiếp thu một kỹ năng mới","acquir\\w* (a )?(new )?skills?"],["hands-on experience","kinh nghiệm thực tế","hands-on"],["lifelong learning","học tập suốt đời","lifelong learning"],["a steep learning curve","giai đoạn đầu học rất vất vả","learning curve"],["boost your employability","tăng khả năng có việc làm","employability"],["learn at your own pace","học theo tốc độ riêng","at (your|their|my|our|his|her) own pace"],["hit the ground running","bắt tay vào việc hiệu quả ngay","hit the ground running"],["learn the ropes","học những bước cơ bản","learn\\w* the ropes"],["pick something up","học được một cách tự nhiên","(pick|picks|picking|picked) (it |them |things |\\w+ )?up"],["practice makes perfect","có công mài sắt…","practi[cs]e makes perfect"],["a jack of all trades","biết nhiều nghề không tinh nghề nào","jack of all trades"],["lay the foundation for","đặt nền móng cho","(lay|lays|laying|laid) the foundations?"]]},
+money:{name:"Money & Spending",vi:"Tiền bạc & Chi tiêu",
+ qs:[["Do you think young people today are good at managing money?","Should children receive pocket money from their parents?","Is it a good idea to borrow money to buy expensive things?"],
+     ["How have people’s spending habits changed compared to the past?","Do people today save more or less money than in the past?","Is shopping online better than shopping in stores?"],
+     ["What can be done to encourage young people to save money?","How can people avoid impulse buying during online sales?"],
+     ["Do you think cash will disappear in the future?","Will young people be able to afford their own home in the future?"]],
+ model:[["To some extent, I’d say many young people struggle to manage their money wisely.","This is largely because online shopping makes impulse buying incredibly easy – you can buy something with just one tap.","Take the big 11.11 sales on shopping apps as an example: lots of my students admit they end up buying things they don’t really need.","That said, a growing number of young people are becoming more money-savvy, tracking their spending and putting money aside for the future."],
+  ["I’d say people spend money far more freely than they did a generation ago.","The main reason is that cashless payments make spending feel less real – you don’t actually see the money leaving your wallet.","Back then, my parents paid for almost everything in cash, whereas nowadays even street vendors in Vietnam accept payment by QR code.","On the other hand, digital payments make it easier to keep track of where your money goes – if people actually bother to check."],
+  ["I think the most effective approach would be to teach financial literacy from an early age.","If children learn to budget when they’re young, they’re far less likely to live beyond their means as adults.","For instance, some parents give their kids a monthly allowance and let them decide how to spend it, which teaches them the value of money first-hand.","On top of that, banks could make saving more appealing with goal-setting apps, although people still need the self-discipline to resist temptation."],
+  ["It’s likely that cash will become far less common, but I doubt it will disappear completely.","Digital payments are simply faster and more convenient, so most businesses and young people are already moving away from cash.","In Ho Chi Minh City, for example, you can now pay by QR code for almost anything, from a bowl of phở to a taxi ride.","That said, many elderly people and those in rural areas still rely on cash, so it will probably stay around as a back-up for quite some time."]],
+ ph:[["impulse buying","mua sắm bốc đồng","impulse (buying|purchases?|buys?)"],["live beyond your means","tiêu xài vượt khả năng","beyond (your|their|my|our|his|her) means"],["financial literacy","hiểu biết về tài chính","financial literacy"],["a cashless society","xã hội không dùng tiền mặt","cashless"],["put money aside","để dành tiền","(put|puts|putting) (some )?money aside"],["keep track of your spending","theo dõi chi tiêu","(keep|keeps|keeping|kept) track"],["save for a rainy day","tiết kiệm phòng khi khó khăn","rainy day"],["tighten your belt","thắt lưng buộc bụng","tighten\\w* (your|their|my|our) belts?"],["cost an arm and a leg","đắt cắt cổ","arm and a leg"],["splash out on","vung tiền mua sắm","splash\\w* out"],["make ends meet","xoay xở đủ sống","ends meet"],["money doesn’t grow on trees","tiền không tự nhiên mà có","grow on trees"]]},
+books:{name:"Books & Reading",vi:"Sách & Văn hóa đọc",
+ qs:[["Do you think reading books is still important in the digital age?","Should schools make students read classic novels?","Are audiobooks as valuable as reading a book?"],
+     ["Do young people read less than older generations?","Is reading a book better than watching its film version?","Do children today read different kinds of books from children in the past?"],
+     ["How can parents encourage children to read more?","How can libraries attract more young people?"],
+     ["Will e-books replace printed books in the future?","Will people still visit bookshops in 20 years?"]],
+ model:[["Absolutely – I’d argue reading books matters even more now than in the past.","This is largely because constant scrolling has given many of us a short attention span, and reading trains us to focus deeply again.","I’ve noticed that students who read regularly can develop their ideas in Part 3 far better, because they’re used to following a long argument.","That said, it doesn’t have to be paper books – e-books and audiobooks offer many of the same benefits for busy people."],
+  ["I’d say young people read just as much, but in a very different way.","The main reason is that most of their reading now happens on screens – news, posts and comments – rather than in printed books.","Back in my parents’ day, people queued to borrow novels from the library, whereas nowadays teenagers might discover a book through a BookTok video and read it on their phones.","However, skimming short posts isn’t the same as reading in depth, so their ability to concentrate on long texts may be suffering."],
+  ["I think the best way is for parents to lead by example.","Children tend to copy what adults do, so if they see their parents reading instead of scrolling, they’re more likely to pick up a book themselves.","For instance, some families have a “no-phone hour” every evening when everyone reads together, which turns reading into a shared habit rather than a chore.","On top of that, parents should let children choose what they read – even comics – because forcing classics on them can easily put them off reading for life."],
+  ["I can imagine e-books becoming more popular, but I don’t think they’ll ever fully replace printed books.","E-books are cheaper and more convenient – you can carry hundreds of titles on one device – which makes them ideal for students and travellers.","Even so, book fairs and bookshops in Vietnam still attract plenty of young people, and many enjoy collecting beautiful physical copies.","In the long run, the two formats will probably co-exist: people may read e-books on the go and save printed books for the ones they truly treasure."]],
+ ph:[["a short attention span","khả năng tập trung ngắn","attention spans?"],["read for pleasure","đọc để giải trí","read\\w* for pleasure"],["broaden your horizons","mở mang tầm mắt","broaden\\w* (your|their|my|our|his|her) horizons?"],["develop critical thinking","phát triển tư duy phản biện","critical thinking"],["a voracious reader","người đọc ngấu nghiến","voracious"],["spark someone’s imagination","khơi gợi trí tưởng tượng","spark\\w* .{0,20}imagination"],["a page-turner","sách đọc mãi không dừng","page.turner"],["a bookworm","mọt sách","bookworm"],["can’t put it down","không thể rời mắt","(can.?t|couldn.?t|cannot) put (it|them) down"],["don’t judge a book by its cover","đừng trông mặt mà bắt hình dong","judge a book"],["lead by example","làm gương","lead\\w* by example"],["put someone off","làm ai đó mất hứng thú","(put|puts|putting) (\\w+ )?off"]]}
+};
+const ORDER=["env","skills","money","books"];
+const FR={area:{n:"A.R.E.A",L:"AREA",d:"Answer, Reason, Example, Alternative",p:"A.R.E.A (Answer - Reason - Example - Alternative)"},orec:{n:"O.R.E.C",L:"OREC",d:"Opinion, Reason, Example, Contrast / Consequence",p:"O.R.E.C (Opinion - Reason - Example - Contrast/Consequence), tương đương A.R.E.A"}};
+
+const WC={env:"#22a35a",skills:"#2f7de1",money:"#f07c12",books:"#d9457f"};
+const ICON={
+ env:'<svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#17150f" stroke-width="3"/><path d="M24 36V22M24 26c-6 0-10-4-10-10 6 0 10 4 10 10zM24 24c0-6 4-10 10-10 0 6-4 10-10 10z" fill="#22a35a" stroke="#17150f" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+ skills:'<svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#17150f" stroke-width="3"/><path d="M10 20l14-7 14 7-14 7z" fill="#2f7de1" stroke="#17150f" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 23v7c4 4 12 4 16 0v-7" fill="none" stroke="#17150f" stroke-width="2.5"/></svg>',
+ money:'<svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#17150f" stroke-width="3"/><circle cx="24" cy="24" r="11" fill="#FFC82C" stroke="#17150f" stroke-width="2.5"/><path d="M27 19.5c-1-1-5-1.5-5 1s5 1.5 5 4-4 2-5 1M24.5 16.5v15" fill="none" stroke="#17150f" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ books:'<svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#17150f" stroke-width="3"/><path d="M24 16c-4-3-9-3-12-2v18c3-1 8-1 12 2 4-3 9-3 12-2V14c-3-1-8-1-12 2zM24 16v18" fill="#d9457f" stroke="#17150f" stroke-width="2.5" stroke-linejoin="round"/></svg>'};
+const RANKS=[[0,"Tân binh"],[100,"Chiến binh 6.0"],[300,"Cao thủ 6.5"],[600,"Chiến thần 7.0"],[1000,"Huyền thoại 8.0"]];
+
+let topic="env",step=0,pick=[0,0,0,0],fr="area";
+let S={xp:0,best:{},streak:0,last:""};
+try{const v=JSON.parse(localStorage.getItem("msuyen_quest")||"null");if(v&&typeof v==="object")S=Object.assign(S,v);if(localStorage.getItem("msuyen_fr")==="orec")fr="orec"}catch(e){}
+const save=()=>{try{localStorage.setItem("msuyen_quest",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const curQ=()=>T[topic].qs[step][pick[step]];
+const starRow=(n,max=3)=>`<span class="stars">${Array.from({length:max},(_,i)=>`<svg><use href="#star" fill="${i<n?"#FFC82C":"#d8cfb6"}"/></svg>`).join("")}</span>`;
+const bestOf=(k,i)=>S.best[k+"-"+i]||0;
+const shuffle=()=>{pick=[0,1,2,3].map(i=>Math.floor(Math.random()*T[topic].qs[i].length))};
+
+function renderHud(){
+  const tot=ORDER.reduce((a,k)=>a+[0,1,2,3].reduce((b,i)=>b+bestOf(k,i),0),0);
+  $("hstar").textContent=tot;$("hxp").textContent=S.xp;$("hstreak").textContent=S.streak;
+  let r=0;RANKS.forEach((x,i)=>{if(S.xp>=x[0])r=i});
+  const nx=RANKS[r+1];$("rank").textContent=RANKS[r][1]+(nx?` → ${nx[0]} XP`:" · Max");
+  $("xpb").style.width=(nx?Math.min(100,(S.xp-RANKS[r][0])/(nx[0]-RANKS[r][0])*100):100)+"%";
+}
+function renderWorlds(){
+  $("worlds").innerHTML=ORDER.map(k=>{const st=[0,1,2,3].reduce((b,i)=>b+bestOf(k,i),0);
+    return `<button class="wd" style="--c:${WC[k]}" data-k="${k}" aria-pressed="${k===topic}">${ICON[k]}<span class="g">${T[k].name}</span><small>${T[k].vi}</small><span class="st">★ ${st}/12</span></button>`}).join("");
+  document.documentElement.style.setProperty("--wc",WC[topic]);
+}
+function renderPath(){
+  $("path").innerHTML=TYPES.map((t,i)=>`<button class="node${i===step?" on":""}" data-i="${i}"><span class="c">${i+1}</span><span class="n">${t[1]}</span>${starRow(bestOf(topic,i))}</button>`).join("");
+}
+function renderFr(){const f=FR[fr];$("fname").textContent=f.n;$("fname2").textContent=f.n;$("fdesc").textContent=f.d;document.querySelectorAll(".fb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===fr))}
+function renderQ(){
+  renderPath();
+  $("qtype").textContent=`Màn ${step+1}/4 · ${TYPES[step][0]} – ${TYPES[step][1]}`;
+  $("q").textContent=curQ();
+  $("model").innerHTML=`<p><b>${esc(T[topic].qs[step][0])}</b></p>`+T[topic].model[step].map((s,i)=>`<p><i>${FR[fr].L[i]}</i>${esc(s)}</p>`).join("");
+  renderPw("");resetTimer();
+}
+function renderPw(text){const t=text.toLowerCase().replace(/[’‘]/g,"'");
+  $("pws").innerHTML=T[topic].ph.map((p,i)=>`<button class="pu${new RegExp(p[2],"i").test(t)?" got":""}" data-i="${i}">${esc(p[0])}</button>`).join("")}
+
+/* timer */
+let tick=null,t0=0,elapsed=0;
+function resetTimer(){clearInterval(tick);tick=null;elapsed=0;$("tnum").textContent="0:45";$("bar").style.width="0";$("start").textContent="▶ Bắt đầu nói"}
+function startTimer(){
+  if(tick){clearInterval(tick);tick=null;$("start").textContent="▶ Bắt đầu nói";return}
+  t0=Date.now();$("start").textContent="⏸ Dừng giờ";$("ans").focus();
+  tick=setInterval(()=>{elapsed=(Date.now()-t0)/1000;const left=Math.round(45-elapsed);
+    $("tnum").textContent=left>=0?`0:${String(left).padStart(2,"0")}`:`+${-left}s`;
+    $("bar").style.width=Math.min(100,elapsed/45*100)+"%"},200);
+}
+
+/* automatic checklist (Ms Uyên's pair-check list) */
+function analyse(text){
+  const t=" "+text.toLowerCase().replace(/[’‘]/g,"'")+" ";
+  const words=(text.match(/[A-Za-z’']+/g)||[]).length;
+  const sents=text.split(/[.!?]+/).filter(s=>s.trim().split(/\s+/).length>2);
+  const first=(sents[0]||"").toLowerCase().replace(/[’‘]/g,"'");
+  const has=re=>re.test(t);
+  const used=T[topic].ph.filter(p=>new RegExp(p[2],"i").test(t)).map(p=>p[0]);
+  const secs=Math.round(words/2.3);
+  const c=[
+    ["Trả lời thẳng ngay câu đầu",/\b(i'd say|i would say|i think|i believe|i'd argue|to some extent|to a large extent|absolutely|definitely|yes|no|not really|in my (opinion|view)|personally|it's likely|there's a good chance|i can imagine|i doubt|compared (to|with)|the (most|best)|one (practical|effective)|i'm (not )?sure)\b/.test(first)&&first.split(/\s+/).length<=35,`${FR[fr].L[0]}: mở đầu bằng I'd say / To some extent / I think…`],
+    ["Có lý do rõ và ví dụ cụ thể",has(/\b(because|the main reason|this is (largely|mainly) because|since|due to|that's why|as a result|reason)\b/)&&has(/(for example|for instance|take .{1,40} as an example|such as|in vietnam|ho chi minh|hanoi|saigon|back then|when i was|i've noticed|my (parents|friend|students|sister|brother|mum|dad|family)|nowadays|a few years ago)/),"Reason: The main reason is… · Example: Take … as an example"],
+    ["Có mặt đối lập: That said / However",has(/\b(that said|however|on the other hand|although|even so|having said that|nevertheless|on the bright side|on top of that|then again|but at the same time)\b/),fr==="area"?"Alternative giúp câu trả lời đa chiều":"Contrast / Consequence giúp câu trả lời đa chiều"],
+    [`Thu thập 2 vật phẩm Band 8 (được ${used.length})`,used.length>=2,used.length?used.join(" · "):"Chưa dùng cụm nào của chủ đề"],
+    ["Dùng hedging: I'd say, It's likely that…",has(/\b(i'd say|i would say|it's likely|likely to|probably|perhaps|might|may|tend to|to some extent|i doubt|i can imagine|there's a good chance|could|seems?)\b/),"Tránh khẳng định tuyệt đối"],
+    [`Nói 30–45 giây (≈${secs}s · ${words} từ · ${sents.length} câu)`,words>=60&&words<=135&&sents.length>=4,"Mục tiêu 4–6 câu, khoảng 70–105 từ"]
+  ];
+  const warns=[];
+  if(step===1&&!has(/\b(have|has|'ve|haven't|hasn't)\s+(\w+ly\s+)?(been|become|\w+ed|grown|risen|fallen|seen|got|gotten|made|taken|given|gone|done|shown|begun|come|left|brought)\b/)&&!has(/\w+'s (become|been|changed|grown)/))warns.push("Câu So sánh: chưa thấy thì hiện tại hoàn thành (have/has + V3), ví dụ “people have become far more…”.");
+  if(step===1&&!has(/\b(in the past|ago|back then|used to|than before|compared to|whereas|in my parents' (day|time))\b/))warns.push("Câu So sánh: nhớ nhắc tới quá khứ (a generation ago, back then…) chứ không chỉ tả hiện tại.");
+  const wills=(t.match(/\b(will|'ll)\b/g)||[]).length;
+  if(step===3&&wills>=2&&!has(/\b(likely|probably|might|may|i doubt|i can imagine|good chance|could|perhaps)\b/))warns.push(`Câu Dự đoán: dùng “will” ${wills} lần mà chưa có hedging. Thử “It's likely that…”, “There's a good chance…”, “I doubt…”.`);
+  if(words<35)warns.push(`Câu trả lời còn quá ngắn. Hãy nói đủ 4 phần ${FR[fr].n}.`);
+  return {c,warns,words,secs,used};
+}
+
+/* Claude capabilities (only where the viewer has them) */
+let sample=null,dict=null,tts=null,ctl=null;
+(async()=>{const u=window.claude&&window.claude.use;if(!u)return;
+  const [s,d,v]=await Promise.all([u("sample").catch(()=>null),u("dictation").catch(()=>null),u("tts").catch(()=>null)]);
+  sample=s;dict=d;tts=v;
+  if(tts){$("listen").hidden=false;tts.onState(({state})=>{$("listen").textContent=state==="speaking"?"⏹ Dừng":"🔊 Nghe câu hỏi"})}
+  if(dict){$("mic").hidden=false;$("mhint").textContent="Bấm 🎤 Nói để nói trực tiếp (lần đầu trình duyệt sẽ hỏi quyền micro). Trên điện thoại cũng có thể dùng micro của bàn phím.";
+    dict.onPartial(({text})=>{$("live").textContent=text});
+    dict.onFinal(({text})=>{const a=$("ans");a.value=(a.value.trim()+" "+text).trim();$("live").textContent="";renderPw(a.value)});
+    dict.onState(({state})=>{const on=state==="listening";$("mic").classList.toggle("on",on);$("mic").textContent=on?"⏹ Dừng nói":"🎤 Nói"});}
+})();
+
+function prompt(text){
+  const ph=T[topic].ph.map(p=>p[0]).join("; ");
+  return `Bạn là giám khảo IELTS Speaking thân thiện của lớp "IELTS Tinh Gọn Tự Nhiên - Ms Uyên". Học viên vừa trả lời một câu Part 3.
+Chủ đề: ${T[topic].name}. Dạng câu hỏi: ${TYPES[step][0]} (${TYPES[step][1]}).
+Câu hỏi: "${curQ()}"
+Câu trả lời (bản chép lời giọng nói hoặc chữ gõ, có thể có lỗi nhận diện giọng nói):
+"""${text}"""
+Thời gian nói đo được: ${elapsed?Math.round(elapsed)+" giây":"không đo"}.
+Cụm từ Band 8 của buổi học: ${ph}.
+
+Mục tiêu học viên: 4-6 câu, 30-45 giây, theo công thức ${FR[fr].p}; phần cuối dùng "That said / However / On the other hand". Khi nhận xét, gọi tên các phần theo khung ${FR[fr].n}.
+Nhận xét bằng tiếng Việt (ví dụ, cụm từ, câu sửa bằng tiếng Anh), ngắn gọn, dễ hiểu, giọng khích lệ, theo ĐÚNG cấu trúc:
+
+## Fluency & Coherence
+Chấm theo khung ${FR[fr].n}: đã trả lời thẳng chưa, có Reason, Example, phần đối lập/hệ quả chưa, độ dài, chỗ ngập ngừng/lặp từ.
+## Lexical Resource
+Đếm số collocations/idioms Band 7.5-8.0+ dùng tự nhiên (liệt kê). Gợi ý 2-3 cụm hay hơn thay cho từ cơ bản học viên vừa dùng (dạng: từ cũ → cụm mới).
+## Grammatical Range & Accuracy
+Chỉ ra lỗi sai (trích câu sai → câu đúng), đặc biệt thì hiện tại hoàn thành cho câu So sánh, hoặc "will" quá chắc chắn cho câu Dự đoán. Khen cấu trúc tốt (hedging, câu phức).
+## Pronunciation
+Vì chỉ có chữ, nói rõ là góp ý dựa trên văn bản: chỉ ra 3-5 từ trong bài dễ thiếu ending sounds hoặc sai trọng âm (ghi rõ âm tiết nhấn, ví dụ enVIronment), và chỗ nên ngắt nghỉ/nhấn giọng.
+## Đánh giá tổng quan
+Ước lượng: Dưới 6.0 / Band 6.0-6.5 / Đạt chuẩn Band 7.0+. Chỉ ra 1 ĐIỂM DUY NHẤT cần sửa ngay.
+## Bản mẫu Band 7.5+ để shadowing
+Viết lại chính ý tưởng của học viên theo ${FR[fr].n} (4-6 câu tiếng Anh, mỗi câu một dòng bắt đầu bằng "- "), thêm góc nhìn Cá nhân / Doanh nghiệp / Chính phủ, chèn 2-3 cụm Band 8+ in đậm. Sau đó liệt kê các cụm đó kèm nghĩa tiếng Việt ngắn.
+
+Định dạng: chỉ dùng "## " cho tiêu đề, "- " cho gạch đầu dòng, **in đậm**. Không dùng bảng. Nếu câu trả lời lạc đề hoặc quá ngắn, nói thẳng và khuyến khích nói lại.`;
+}
+function md(s){
+  return s.split("\n").reduce((h,line)=>{let l=esc(line.trim()).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+    if(!l)return h;if(/^#{1,4}\s/.test(line.trim()))return h+`<h4>${l.replace(/^#+\s*/,"")}</h4>`;
+    if(/^[-*•]\s/.test(line.trim()))return h+`<ul><li>${l.replace(/^[-*•]\s*/,"")}</li></ul>`;return h+`<p>${l}</p>`},"").replace(/<\/ul><ul>/g,"");
+}
+
+/* confetti */
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cv=$("fx"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const cols=["#FFC82C","#22a35a","#2f7de1","#f07c12","#d9457f","#17150f"];
+  const P=Array.from({length:140},()=>({x:cv.width/2,y:cv.height*.35,vx:(Math.random()-.5)*14,vy:Math.random()*-13-4,r:Math.random()*6+4,c:cols[Math.floor(Math.random()*6)],a:Math.random()*6}));
+  let f=0;const run=()=>{x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});
+    if(++f<150)requestAnimationFrame(run);else x.clearRect(0,0,cv.width,cv.height)};run();
+}
+
+async function submit(){
+  const text=$("ans").value.trim();
+  if(!text){$("ans").focus();$("live").textContent="Hãy nói hoặc gõ câu trả lời trước khi nộp nhé.";return}
+  if(tick)startTimer();
+  if(dict)dict.stop().catch(()=>{});
+  const r=analyse(text);const n=r.c.filter(x=>x[1]).length;
+  const stars=n>=5?3:n>=3?2:n>=1?1:0;
+  const gain=n*10+r.used.length*15+(stars===3?20:0);
+  const key=topic+"-"+step,prev=bestOf(topic,step);
+  if(stars>prev)S.best[key]=stars;
+  S.xp+=gain;
+  const today=new Date().toISOString().slice(0,10),yest=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  if(S.last!==today){S.streak=S.last===yest?S.streak+1:1;S.last=today}
+  save();renderHud();renderWorlds();renderPath();
+  $("bigstars").innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24"><use href="#star" fill="${i<stars?"#FFC82C":"#d8cfb6"}"/></svg>`).join("");
+  $("bandv").textContent=stars===3?"Xuất sắc! ≈ Band 7+":stars===2?"Khá lắm! ≈ Band 6.0–6.5":"Thử lại nhé!";
+  $("xpgain").textContent=`+${gain} XP`;
+  $("bandt").textContent=`Hoàn thành ${n}/6 nhiệm vụ.${stars>prev&&prev?" Kỷ lục mới cho màn này!":""} ${stars<2?"Xem bài mẫu rồi nói lại câu này.":""}`;
+  $("missions").innerHTML=r.c.map(x=>`<li class="${x[1]?"y":"n"}">${esc(x[0])}<small>${esc(x[2])}</small></li>`).join("");
+  $("warns").innerHTML=r.warns.map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join("");
+  renderPw(text);
+  $("res").hidden=false;$("res").scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(()=>{document.querySelectorAll("#bigstars svg").forEach((s,i)=>setTimeout(()=>s.classList.add("pop"),i*220))},250);
+  if(stars===3)setTimeout(confetti,500);
+  if(!sample){$("dmodel").open=true;return}
+  $("coach").hidden=false;$("ai").textContent="Huấn luyện viên đang chấm bài…";
+  if(ctl)ctl.abort();ctl=new AbortController();
+  try{const res=await sample(prompt(text),{signal:ctl.signal,cache:false,onText:({text})=>{$("ai").innerHTML=md(text)}});$("ai").innerHTML=md(res.text)}
+  catch(e){if(e&&e.code==="not_granted"){$("coach").hidden=true;sample=null}else if(e&&e.name!=="AbortError")$("ai").textContent=e&&e.code==="rate_limited"?"Đang có nhiều lượt chấm, đợi một chút rồi nộp lại nhé.":"Chưa chấm chi tiết được lúc này. Bạn xem nhiệm vụ và bài mẫu nhé.";$("dmodel").open=true}
+}
+function clearOut(){$("res").hidden=true;$("coach").hidden=true;$("ans").value="";$("live").textContent="";if(ctl)ctl.abort();resetTimer();renderPw("")}
+const toBattle=()=>$("battle").scrollIntoView({behavior:"smooth",block:"start"});
+
+$("worlds").addEventListener("click",e=>{const b=e.target.closest(".wd");if(!b)return;topic=b.dataset.k;step=0;shuffle();renderWorlds();clearOut();renderQ()});
+$("path").addEventListener("click",e=>{const b=e.target.closest(".node");if(!b)return;step=+b.dataset.i;clearOut();renderQ()});
+$("other").addEventListener("click",()=>{pick[step]=(pick[step]+1)%T[topic].qs[step].length;clearOut();renderQ()});
+$("start").addEventListener("click",startTimer);
+$("submit").addEventListener("click",submit);
+$("clear").addEventListener("click",clearOut);
+$("again").addEventListener("click",()=>{clearOut();toBattle()});
+$("next").addEventListener("click",()=>{if(step===3){const i=ORDER.indexOf(topic);topic=ORDER[(i+1)%4];shuffle();renderWorlds()}step=(step+1)%4;clearOut();renderQ();toBattle()});
+$("ans").addEventListener("input",e=>renderPw(e.target.value));
+$("pws").addEventListener("click",e=>{const b=e.target.closest(".pu");if(!b)return;const p=T[topic].ph[+b.dataset.i];$("pmean").textContent=`${p[0]} = ${p[1]}`});
+$("mic").addEventListener("click",()=>{if(!dict)return;if($("mic").classList.contains("on")){dict.stop().catch(()=>{});return}
+  dict.start().catch(e=>{if(e&&e.code==="not_granted")$("mic").hidden=true});if(!tick)startTimer()});
+$("listen").addEventListener("click",()=>{if(!tts)return;if($("listen").textContent.startsWith("⏹")){tts.stop();return}tts.speak(curQ(),{language:"en"}).catch(()=>{})});
+document.querySelector(".fr").addEventListener("click",e=>{const b=e.target.closest(".fb");if(!b)return;fr=b.dataset.f;try{localStorage.setItem("msuyen_fr",fr)}catch(e){}renderFr();renderQ()});
+
+shuffle();renderFr();renderHud();renderWorlds();renderQ();
+}
+</script>
+</body>
+</html>
