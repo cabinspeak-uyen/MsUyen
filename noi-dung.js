@@ -24,7 +24,7 @@ const KHOA_HOC = [
     y:["Bộ câu hỏi và câu trả lời mẫu theo từng hãng","Luyện phản xạ nói tự nhiên, phát âm chuẩn","Câu hỏi tình huống: khách nổi giận, tranh ghế, chậm chuyến"],
     hinhThuc:"Online · 1-1 hoặc nhóm", khaiGiang:"" },
   { nhom:"hang-khong", ten:"Luyện phỏng vấn Nhân viên mặt đất", dongHanh:true,
-    moTa:"Học từ người đang làm mặt đất: tiếng Anh tại quầy check-in, đón khách đến, nối chuyến và cách trả lời nhà tuyển dụng.",
+    moTa:"Học từ người từng làm mặt đất: tiếng Anh tại quầy check-in, đón khách đến, nối chuyến và cách trả lời nhà tuyển dụng.",
     y:["Phản xạ giao tiếp tại quầy check-in","Tình huống thực tế ở sân bay","Luyện phỏng vấn theo format tuyển dụng"],
     hinhThuc:"Online · 1-1 hoặc nhóm", khaiGiang:"" },
   { nhom:"chung-chi", ten:"IELTS tinh gọn tự nhiên", noiBat:true,
@@ -54,7 +54,7 @@ const DONG_HANH = {
   tieuDe:"Học một lần – Đồng hành đến ngày trúng tuyển",
   moTa:"Khóa học không dừng ở buổi cuối. Mỗi khi có hãng mới về tuyển, học viên cũ vẫn được:",
   y:["Cập nhật thông tin tuyển dụng sớm","Hướng dẫn hồ sơ và chiến lược cho từng hãng","Luyện lại phỏng vấn theo format riêng của hãng đó"],
-  ghiChu:"Ms Uyên đang làm trong ngành, nên thông tin luôn sát với thực tế tuyển dụng."
+  ghiChu:"Ms Uyên từng làm mặt đất và đã đậu 2 hãng quốc tế, nên thông tin luôn sát với thực tế tuyển dụng."
 };
 
 /* ---------- CLIP ----------
