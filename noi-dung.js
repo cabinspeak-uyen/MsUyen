@@ -92,6 +92,7 @@ const CAU_CHUYEN = [
 
 /* ---------- GÓC HỌC THỬ ---------- */
 const HOC_THU = [
+  { link:"hoc-thu/aptis-speaking/index.html", hinh:"aptis", ten:"Từ vựng APTIS Speaking B2", phu:"110 thẻ lật từ vựng theo từng phần thi APTIS Speaking (Part 1–4), có nghe phát âm, chế độ danh sách và kiểm tra nhanh." },
   { link:"hoc-thu/speaking-part3/index.html", ten:"Part 3 Quest – Luyện IELTS Speaking Part 3", hinh:"speaking", phu:"Trò chơi luyện nói Part 3 theo khung A.R.E.A: 4 chủ đề × 4 dạng câu hỏi, bấm giờ 30–45 giây, tự chấm checklist và có bài mẫu." },
   { link:"hoc-thu/kitty-hawk/index.html", hinh:"kitty", ten:"Kitty Hawk 1903", phu:"Trò chơi đọc hiểu song ngữ về lịch sử ngành bay — luyện IELTS Reading, có giọng đọc Anh – Việt." }
 ];

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APTIS Speaking B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, energetic study companion for teens and adults
+   IDEA: a pocket deck of study cards you flip on the bus
+   PICTURE: one big card at the top that flips, with progress strip
+   COLOUR and TYPE: Ms Uyên yellow ground, deep ink, coral accent; Be Vietnam Pro
+   LAYOUT: title, group chips, mode switch, card/list/quiz, one column max 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1b1708);--card:light-dark(#fffdf5,#2a2410);--ink:light-dark(#1d1a10,#fff6d6);--soft:light-dark(#5b5236,#cfc39a);--acc:light-dark(#e8533f,#ff7a63);--line:light-dark(#e8dcae,#4a4020);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px) 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+header h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+header p{margin:0 0 18px;color:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 18px;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.modes button{min-height:46px;border:0;background:transparent;font-weight:700}
+.modes button+button{border-left:2px solid var(--ink)}
+.modes button[aria-pressed=true]{background:var(--acc);color:#fff}
+</style>
+<header>
+<h1>Từ vựng APTIS Speaking B2</h1>
+<p>Lật thẻ để xem nghĩa, cách đặt câu và ví dụ. Bấm loa để nghe phát âm.</p>
+</header>
+<div class="chips" id="chips"></div>
+<div class="modes" role="group" aria-label="Chế độ học">
+<button id="m-card" aria-pressed="true">Thẻ lật</button>
+<button id="m-list" aria-pressed="false">Danh sách</button>
+<button id="m-quiz" aria-pressed="false">Kiểm tra</button>
+</div>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;color:var(--soft)}
+.track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.card{background:var(--card);border-radius:22px;min-height:340px;padding:clamp(22px,5vw,40px);box-shadow:0 10px 0 var(--ink);border:2px solid var(--ink);display:flex;flex-direction:column;cursor:pointer;position:relative}
+.card .tag{font-size:13px;color:var(--soft);font-weight:600}
+.card .en{font-size:clamp(28px,6vw,42px);font-weight:800;line-height:1.1;margin:auto 0;text-wrap:balance}
+.card .hint{font-size:14px;color:var(--soft)}
+.card .back{display:none}
+.card.flip .front{display:none}.card.flip .back{display:block;animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.back .vi{font-size:24px;font-weight:700;margin:6px 0 14px}
+.back dt{font-size:13px;font-weight:700;color:var(--acc);margin-top:10px}
+.back dd{margin:2px 0 0;font-size:17px}
+.done-mark{position:absolute;top:18px;right:18px;font-size:13px;font-weight:700;color:var(--ok)}
+.ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.ctrl button{min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:15px}
+.ctrl .know{background:var(--ink);color:var(--bg)}
+.tools{display:flex;gap:16px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.tools button{background:none;border:0;min-height:44px;text-decoration:underline;color:var(--soft);font-size:14px}
+@media(max-width:480px){.ctrl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="v-card">
+<div class="bar"><span id="pos"></span><div class="track"><i id="prog"></i></div><span id="known"></span></div>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Lật thẻ"></div>
+<div class="ctrl">
+<button id="prev">‹ Trước</button>
+<button id="say">Nghe</button>
+<button id="know" class="know">Đã thuộc</button>
+<button id="next">Sau ›</button>
+</div>
+<div class="tools">
+<button id="shuffle">Xáo thẻ</button>
+<button id="onlynew">Chỉ học thẻ chưa thuộc</button>
+<button id="reset">Bỏ đánh dấu nhóm này</button>
+</div>
+</section>
+
+<style>
+#v-list{display:none}
+.item{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.item h3{margin:0;font-size:20px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item h3 button{flex:none;border:0;background:none;color:var(--acc);font-weight:700;min-height:36px;font-size:14px}
+.item .vi{color:var(--soft);margin:2px 0 8px}
+.item .pt{font-size:15px;margin:0}.item .ex{margin:4px 0 0;font-style:italic}
+.item b{color:var(--acc);font-style:normal;font-size:13px;margin-right:6px}
+</style>
+<section id="v-list"></section>
+
+<style>
+#v-quiz{display:none}
+.q{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 10px 0 var(--ink)}
+.q .ask{font-size:13px;color:var(--soft);font-weight:600}
+.q .vi{font-size:clamp(22px,5vw,30px);font-weight:800;line-height:1.2;margin:6px 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;min-height:52px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:600;font-size:17px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opts button.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,transparent)}
+.fb{margin:16px 0 0;min-height:1.5em}
+.qnext{margin-top:14px;width:100%;min-height:48px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+.score{text-align:center;margin:14px 0 0;font-weight:700}
+</style>
+<section id="v-quiz"></section>
+
+<style>
+footer{margin-top:40px;text-align:center;font-size:14px;color:var(--soft)}
+footer strong{color:var(--ink)}
+</style>
+<footer><strong>Ms Uyên</strong> · Tiếng Anh Tinh Gọn Tự Nhiên — học bản chất, không học tủ</footer>
+</div>
+
+<script>
+{
+const G={b2:"Nâng cấp B2",p1:"Part 1",p2:"Part 2",p3:"Part 3",p4a:"Part 4 · Kể chuyện",p4b:"Part 4 · Cảm xúc",p4c:"Part 4 · Quan điểm",edu:"Giáo dục",work:"Công việc",tech:"Công nghệ",trav:"Du lịch",env:"Môi trường",hea:"Sức khỏe",fam:"Gia đình",city:"Thành phố & nông thôn",link:"Từ nối"};
+// [group, english, nghĩa, cách đặt câu, ví dụ]
+const D=[
+["b2","excellent / outstanding","rất tốt (thay cho very good)","S + be + outstanding","The food there is outstanding."],
+["b2","terrible / awful","rất tệ (thay cho very bad)","S + be + awful","The traffic was awful this morning."],
+["b2","huge / enormous","rất lớn (thay cho big)","a huge + N","It's a huge shopping mall."],
+["b2","essential / crucial","thiết yếu (thay cho important)","N + is essential for + N","Sleep is essential for students."],
+["b2","In my view / I'd say","theo tôi (thay cho I think)","In my view, + clause","In my view, exercise is crucial."],
+["b2","a great deal of / plenty of","rất nhiều (thay cho a lot of)","a great deal of + N","I spend a great deal of time online."],
+["b2","benefit","có lợi cho (thay cho help)","N + benefits + sb","Reading benefits children a lot."],
+["b2","gain","đạt được (thay cho get)","gain + N","I gained a lot of confidence."],
+["p1","be into something","rất thích","I'm (really) into + N / V-ing","I'm really into K-dramas at the moment."],
+["p1","unwind","thư giãn","V-ing + helps me unwind","Listening to music helps me unwind after work."],
+["p1","in my spare time","lúc rảnh","In my spare time, I + V","In my spare time, I go jogging in the park."],
+["p1","on a daily basis","hằng ngày","I + V + on a daily basis","I use English on a daily basis at work."],
+["p1","a bustling city","thành phố nhộn nhịp","I'm from + a ... city","I'm from Ho Chi Minh City, a bustling city in the south."],
+["p1","be known for","nổi tiếng về","My hometown is known for + N","My hometown is known for its delicious street food."],
+["p1","major in","học chuyên ngành","I'm majoring in + N","I'm majoring in business administration."],
+["p1","work as","làm nghề","I work as + a/an + job","I work as a receptionist at a hotel."],
+["p1","be responsible for","phụ trách","I'm responsible for + N / V-ing","I'm responsible for handling customer complaints."],
+["p1","get on well with","hợp với ai","I get on well with + sb","I get on really well with my younger sister."],
+["p1","have a lot in common","có nhiều điểm chung","We have a lot in common, such as...","We have a lot in common, such as our love of travel."],
+["p1","tend to","thường có xu hướng","I tend to + V","I tend to stay up late at weekends."],
+["p1","used to","đã từng (giờ không còn)","I used to + V, but now...","I used to hate vegetables, but now I love them."],
+["p1","look forward to","mong chờ","I'm looking forward to + V-ing","I'm looking forward to visiting Da Lat next month."],
+["p2","This picture shows / depicts","Bức tranh cho thấy","This picture shows + N + V-ing","This picture depicts a group of students working together."],
+["p2","in the foreground / background","ở phía trước / phía sau","In the foreground, there is/are + N","In the background, I can see some tall buildings."],
+["p2","on the left / right-hand side","bên trái / phải","On the left-hand side, + S + V","On the right-hand side, a woman is holding an umbrella."],
+["p2","in the centre of","ở giữa","In the centre of the picture, + S + V","In the centre of the picture, a man is giving a speech."],
+["p2","They seem to be","Có vẻ như họ đang","They seem to be + V-ing","They seem to be waiting for a bus."],
+["p2","I'd guess","tôi đoán","I'd guess (that) + clause","I'd guess it's early in the morning."],
+["p2","be dressed in","mặc","S + be dressed in + clothes","She's dressed in a smart business suit."],
+["p2","be surrounded by","được bao quanh bởi","S + be surrounded by + N","The house is surrounded by trees."],
+["p2","crowded / packed","đông đúc","The place looks + adj","The market looks really packed."],
+["p2","relaxed / cheerful","thư giãn / vui vẻ","S + look(s) + adj","Everyone looks relaxed and cheerful."],
+["p2","a lively atmosphere","không khí sôi động","There is a + adj + atmosphere","There's a lively atmosphere at the festival."],
+["p2","remind me of","gợi tôi nhớ đến","This picture reminds me of + N / V-ing","This picture reminds me of my school trips."],
+["p3","Both pictures show","Cả hai tranh đều cho thấy","Both pictures show + N + V-ing","Both pictures show people doing exercise."],
+["p3","In contrast","Ngược lại","In contrast, the second picture + V","In contrast, the second picture is set indoors."],
+["p3","whereas","trong khi đó","Clause, whereas + clause","The first one is noisy, whereas the second is calm."],
+["p3","The main difference is that","Khác biệt chính là","The main difference is that + clause","The main difference is that one is in a city and the other is in a village."],
+["p3","differ from","khác với","A differs from B in terms of + N","The first picture differs from the second in terms of mood."],
+["p3","far more ... than","... hơn nhiều","A is far more + adj + than B","Shopping online is far more convenient than going to a mall."],
+["p3","not as ... as","không ... bằng","A is not as + adj + as B","The village is not as crowded as the city."],
+["p3","in terms of","xét về mặt","In terms of + N, ...","In terms of cost, the bus is cheaper."],
+["p3","I'd prefer to ... rather than","tôi thích ... hơn là","I'd prefer to + V rather than + V","I'd prefer to cook at home rather than eat out."],
+["p3","appeal to","thu hút ai","N + appeals to me more because...","The quiet library appeals to me more because I can focus."],
+["p3","one drawback of","một nhược điểm của","One drawback of + V-ing is that...","One drawback of working from home is feeling lonely."],
+["p3","it depends on","còn tùy vào","It depends on + N / wh-clause","It depends on how much time you have."],
+["p4a","I'll never forget the time when","Tôi sẽ không bao giờ quên lần…","I'll never forget the time when + S + V2","I'll never forget the time when I gave my first presentation in English."],
+["p4a","It all started when","Mọi chuyện bắt đầu khi","It all started when + S + V2","It all started when my teacher asked me to join a contest."],
+["p4a","At first ... but then","Lúc đầu … nhưng sau đó","At first, S + V2, but then + S + V2","At first, I was nervous, but then I started to enjoy it."],
+["p4a","It turned out that","Hóa ra là","It turned out that + clause","It turned out that the exam was easier than I expected."],
+["p4a","Looking back","Nhìn lại thì","Looking back, I realise (that) + clause","Looking back, I realise it made me more confident."],
+["p4b","thrilled / delighted","rất vui sướng","I was thrilled to + V","I was thrilled to get my exam results."],
+["p4b","overwhelmed","choáng ngợp","I felt overwhelmed by + N","I felt overwhelmed by all the work."],
+["p4b","frustrating","bực bội, nản","It was frustrating when + clause","It was frustrating when my flight was delayed."],
+["p4b","proud of","tự hào về","I felt really proud of + N / V-ing","I felt really proud of passing the interview."],
+["p4b","relieved","nhẹ nhõm","I was relieved when + clause","I was so relieved when it was over."],
+["p4b","It made me realise","Điều đó giúp tôi nhận ra","It made me realise (that) + clause","It made me realise how important teamwork is."],
+["p4c","From my point of view","Theo quan điểm của tôi","From my point of view, + clause","From my point of view, young people should travel more."],
+["p4c","I strongly believe that","Tôi tin chắc rằng","I strongly believe that + clause","I strongly believe that education should be free."],
+["p4c","It's widely believed that","Nhiều người tin rằng","It's widely believed that + clause","It's widely believed that money brings happiness."],
+["p4c","have a negative impact on","có tác động xấu đến","N + has a negative impact on + N","Social media has a negative impact on teenagers' sleep."],
+["p4c","On the whole","Nhìn chung","On the whole, + clause","On the whole, I think the benefits outweigh the drawbacks."],
+["p4c","outweigh","vượt trội hơn","The benefits outweigh the drawbacks","The benefits of studying abroad outweigh the costs."],
+["edu","acquire skills","tiếp thu kỹ năng","S + acquire + skills / knowledge","Students acquire practical skills through group projects."],
+["edu","online learning","học trực tuyến","Online learning + V","Online learning gives me more flexibility."],
+["edu","keep up with","theo kịp","find it hard to keep up with + sb","I sometimes find it hard to keep up with my classmates."],
+["edu","a supportive teacher","giáo viên tận tâm","A supportive teacher can + V","A supportive teacher can make a huge difference."],
+["edu","hands-on experience","kinh nghiệm thực tế","N + gives sb hands-on experience","Internships give students hands-on experience."],
+["work","work-life balance","cân bằng công việc – cuộc sống","a good work-life balance + V","A good work-life balance keeps me motivated."],
+["work","meet a deadline","kịp hạn chót","S + V + to meet the deadline","I stayed late to meet the deadline."],
+["work","career prospects","triển vọng nghề nghiệp","N + improves your career prospects","Good English improves your career prospects."],
+["work","job satisfaction","sự hài lòng với công việc","job satisfaction matters more than + N","For me, job satisfaction matters more than salary."],
+["work","work from home","làm việc tại nhà","Working from home + V","Working from home saves me a lot of time."],
+["tech","be addicted to","nghiện","S + be addicted to + N","Many teenagers are addicted to their phones."],
+["tech","stay in touch with","giữ liên lạc","N + helps me stay in touch with + sb","Video calls help me stay in touch with my friends abroad."],
+["tech","screen time","thời gian dùng thiết bị","limit + sb's screen time","Parents should limit their children's screen time."],
+["tech","make life easier","giúp cuộc sống dễ dàng hơn","N + makes life (much) easier","Online banking makes life much easier."],
+["tech","face-to-face interaction","giao tiếp trực tiếp","N + can reduce face-to-face interaction","Technology can reduce face-to-face interaction."],
+["trav","broaden my horizons","mở mang tầm nhìn","V-ing + broadens my horizons","Travelling broadens my horizons."],
+["trav","a breathtaking view","cảnh đẹp ngoạn mục","have a breathtaking view of + N","We had a breathtaking view of the bay."],
+["trav","off the beaten track","nơi ít người biết","I prefer places off the beaten track","I prefer places off the beaten track."],
+["trav","local cuisine","ẩm thực địa phương","Trying local cuisine is + N","Trying local cuisine is the best part of any trip."],
+["trav","go sightseeing","đi tham quan","S + went sightseeing + time / place","We went sightseeing all day in Hoi An."],
+["env","air pollution","ô nhiễm không khí","Air pollution is + N","Air pollution is a serious problem in big cities."],
+["env","reduce plastic waste","giảm rác thải nhựa","I + V + to reduce plastic waste","I bring my own bag to reduce plastic waste."],
+["env","public transport","phương tiện công cộng","Using public transport is + adj","Using public transport is better for the environment."],
+["env","climate change","biến đổi khí hậu","Climate change is causing + N","Climate change is causing more floods in Vietnam."],
+["env","raise awareness","nâng cao nhận thức","raise awareness about + N","Schools should raise awareness about recycling."],
+["hea","stay in shape","giữ dáng","I + V + to stay in shape","I go swimming twice a week to stay in shape."],
+["hea","a balanced diet","chế độ ăn cân bằng","A balanced diet is essential for + N","A balanced diet is essential for good health."],
+["hea","a sedentary lifestyle","lối sống ít vận động","S + have a sedentary lifestyle","Office workers often have a sedentary lifestyle."],
+["hea","relieve stress","giảm căng thẳng","N + helps me relieve stress","Yoga helps me relieve stress."],
+["hea","get enough sleep","ngủ đủ giấc","S + (rarely) get enough sleep","Students rarely get enough sleep before exams."],
+["fam","close-knit family","gia đình gắn bó","I come from a close-knit family","I come from a close-knit family."],
+["fam","spend quality time","dành thời gian chất lượng","spend quality time + with sb","We spend quality time together at weekends."],
+["fam","look up to","ngưỡng mộ","I've always looked up to + sb","I've always looked up to my mother."],
+["fam","the generation gap","khoảng cách thế hệ","The generation gap can + V","The generation gap can cause arguments at home."],
+["fam","rely on","dựa vào","I can always rely on + sb","I can always rely on my best friend."],
+["city","traffic congestion","kẹt xe","Traffic congestion is + N","Traffic congestion is a daily problem in Hanoi."],
+["city","the cost of living","chi phí sinh hoạt","The cost of living + V","The cost of living in the city is rising."],
+["city","peace and quiet","sự yên tĩnh","for some peace and quiet","I visit my grandparents' village for some peace and quiet."],
+["city","job opportunities","cơ hội việc làm","N + offer more job opportunities","Cities offer more job opportunities."],
+["city","a slower pace of life","nhịp sống chậm hơn","enjoy the slower pace of life","I enjoy the slower pace of life in the countryside."],
+["link","On top of that","Thêm vào đó","On top of that, + clause","On top of that, it's very cheap."],
+["link","Having said that","Tuy vậy","Having said that, + clause","Having said that, it can be quite stressful."],
+["link","That's mainly because","Chủ yếu là vì","That's mainly because + clause","That's mainly because I grew up near the sea."],
+["link","As a result","Kết quả là","As a result, + clause","As a result, I became more independent."],
+["link","For instance","Ví dụ như","For instance, + clause","For instance, I often read English news."],
+["link","What I like most is","Điều tôi thích nhất là","What I like most is + N","What I like most is the friendly people."],
+["link","All in all","Tóm lại","All in all, + clause","All in all, it was an unforgettable experience."]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem("aptisKnown")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("aptisKnown",JSON.stringify([...known]))}catch(e){}};
+let group="all",mode="card",deck=[],i=0,onlyNew=false;
+const pool=()=>D.filter(d=>group==="all"||d[0]===group);
+function build(shuffle){deck=pool().filter(d=>!onlyNew||!known.has(d[1]));if(shuffle)deck.sort(()=>Math.random()-.5);i=0}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+function chips(){
+  const all=[["all","Tất cả"],...Object.entries(G)];
+  $("chips").innerHTML=all.map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${k===group}">${esc(v)}</button>`).join("");
+}
+function drawCard(){
+  const c=$("card");c.classList.remove("flip");
+  const n=deck.length,kn=pool().filter(d=>known.has(d[1])).length,tot=pool().length;
+  $("known").textContent=`Đã thuộc ${kn}/${tot}`;
+  $("prog").style.width=(tot?kn/tot*100:0)+"%";
+  if(!n){$("pos").textContent="0/0";c.innerHTML=`<div class="front"><div class="en">Giỏi quá! Nhóm này đã thuộc hết.</div><div class="hint">Bấm “Chỉ học thẻ chưa thuộc” để xem lại tất cả.</div></div>`;return}
+  const d=deck[i];$("pos").textContent=`${i+1}/${n}`;
+  c.innerHTML=`${known.has(d[1])?'<span class="done-mark">✓ Đã thuộc</span>':""}
+  <div class="front"><span class="tag">${esc(G[d[0]])}</span><div class="en">${esc(d[1])}</div><div class="hint">Chạm để lật thẻ · thử tự đặt 1 câu trước khi lật</div></div>
+  <div class="back"><span class="tag">${esc(d[1])}</span><div class="vi">${esc(d[2])}</div>
+  <dl><dt>Cách đặt câu</dt><dd>${esc(d[3])}</dd><dt>Ví dụ</dt><dd>${esc(d[4])}</dd></dl></div>`;
+  $("know").textContent=known.has(d[1])?"Bỏ đánh dấu":"Đã thuộc";
+}
+function drawList(){
+  $("v-list").innerHTML=pool().map(d=>`<div class="item"><h3><span>${esc(d[1])}${known.has(d[1])?' <small style="color:var(--ok)">✓</small>':""}</span><button data-say="${esc(d[4])}">Nghe</button></h3>
+  <p class="vi">${esc(d[2])} · ${esc(G[d[0]])}</p><p class="pt"><b>Cách đặt câu</b>${esc(d[3])}</p><p class="ex"><b>Ví dụ</b>${esc(d[4])}</p></div>`).join("");
+}
+let qs=[],qi=0,score=0,answered=false;
+function startQuiz(){qs=pool().slice().sort(()=>Math.random()-.5).slice(0,10);qi=0;score=0;drawQuiz()}
+function drawQuiz(){
+  const v=$("v-quiz");answered=false;
+  if(qi>=qs.length){v.innerHTML=`<div class="q"><div class="vi">Kết quả: ${score}/${qs.length} câu đúng</div><p>${score>=8?"Rất tốt! Thử nhóm khác nhé.":"Ôn lại bằng thẻ lật rồi làm lại nhé."}</p><button class="qnext" id="again">Làm lại 10 câu khác</button></div>`;return}
+  const d=qs[qi],src=pool().length>=4?pool():D;
+  const wrong=src.filter(x=>x[1]!==d[1]).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[d,...wrong].sort(()=>Math.random()-.5);
+  v.innerHTML=`<div class="q"><div class="ask">Câu ${qi+1}/${qs.length} · Chọn cụm tiếng Anh đúng nghĩa</div><div class="vi">${esc(d[2])}</div>
+  <div class="opts">${opts.map(o=>`<button data-a="${esc(o[1])}">${esc(o[1])}</button>`).join("")}</div>
+  <p class="fb" id="fb"></p><button class="qnext" id="qn" hidden>Câu tiếp ›</button></div><p class="score">Điểm: ${score}</p>`;
+}
+function setMode(m){
+  mode=m;for(const k of["card","list","quiz"]){$("m-"+k).setAttribute("aria-pressed",k===m);$("v-"+k).style.display=k===m?"block":"none"}
+  if(m==="card")drawCard();if(m==="list")drawList();if(m==="quiz")startQuiz();
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;group=b.dataset.g;chips();build(false);setMode(mode)});
+for(const k of["card","list","quiz"])$("m-"+k).addEventListener("click",()=>setMode(k));
+const flip=()=>{if(deck.length)$("card").classList.toggle("flip")};
+$("card").addEventListener("click",flip);
+$("card").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+$("prev").addEventListener("click",()=>{if(deck.length){i=(i-1+deck.length)%deck.length;drawCard()}});
+$("next").addEventListener("click",()=>{if(deck.length){i=(i+1)%deck.length;drawCard()}});
+$("say").addEventListener("click",()=>{const d=deck[i];if(d)speak($("card").classList.contains("flip")?d[4]:d[1])});
+$("know").addEventListener("click",()=>{const d=deck[i];if(!d)return;known.has(d[1])?known.delete(d[1]):known.add(d[1]);save();
+  if(onlyNew&&known.has(d[1])){deck.splice(i,1);if(i>=deck.length)i=0}else if(known.has(d[1])){i=(i+1)%deck.length}drawCard()});
+$("shuffle").addEventListener("click",()=>{build(true);drawCard()});
+$("onlynew").addEventListener("click",e=>{onlyNew=!onlyNew;e.target.textContent=onlyNew?"Học tất cả thẻ":"Chỉ học thẻ chưa thuộc";build(false);drawCard()});
+$("reset").addEventListener("click",()=>{pool().forEach(d=>known.delete(d[1]));save();build(false);drawCard()});
+document.addEventListener("keydown",e=>{if(mode!=="card"||e.target.closest("button"))return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+$("v-list").addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say)});
+$("v-quiz").addEventListener("click",e=>{
+  if(e.target.id==="again"){startQuiz();return}
+  if(e.target.id==="qn"){qi++;drawQuiz();return}
+  const b=e.target.closest("[data-a]");if(!b||answered)return;answered=true;
+  const d=qs[qi],ok=b.dataset.a===d[1];if(ok)score++;
+  document.querySelectorAll("#v-quiz [data-a]").forEach(x=>{if(x.dataset.a===d[1])x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+  $("fb").textContent=(ok?"Đúng rồi! ":"Chưa đúng. ")+"Ví dụ: "+d[4];
+  $("qn").hidden=false;document.querySelector("#v-quiz .score").textContent="Điểm: "+score;
+});
+chips();build(false);setMode("card");
+}
+</script>
+</body>
+</html>
