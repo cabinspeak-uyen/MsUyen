@@ -122,20 +122,34 @@ const LOP_HOC = [
    Thêm kết quả mới: chép thêm 1 dòng. so = con số nổi bật, chu = dòng mô tả */
 const DAU_HANG = [
   { hang:"China Airlines", so:"4 đậu", chu:"5 bạn vào Final · 4 bạn đậu · +1 bạn Standby" },
-  { hang:"Vietnam Airlines", so:"+1 đậu", chu:"Đậu tiếp viên Vietnam Airlines" },
+  { hang:"Vietnam Airlines", so:"Nhiều bạn đậu", chu:"Đợt tuyển 9/10 và tháng 12 · có bạn vào Final" },
+  { hang:"Sun PhuQuoc Airways", so:"Nhiều bạn đậu", chu:"Có tên trong danh sách tiếp viên mới · đã bay" },
+  { hang:"Vietravel Airlines", so:"Đậu", chu:"Đậu tiếp viên · có bạn đang training" },
+  { hang:"Đậu cùng lúc 2 hãng", so:"2 bạn", chu:"Vietravel + VNA · VNA + Sun PhuQuoc" },
   { hang:"EVA Air", so:"Đang bay", chu:"TOEIC 555 → 775 chỉ trong 7 ngày" },
-  { hang:"Sun PhuQuoc Airways", so:"Đã bay", chu:"Bạn đã bay, bạn đang training" },
-  { hang:"Vietravel Airlines", so:"Training", chu:"Đã học xong 10/14 môn" },
-  { hang:"Vietjet Air", so:"Phi công", chu:"Từ ôn phỏng vấn visa du học Mỹ đến phi công" }
+  { hang:"Vietjet Air", so:"Phi công", chu:"Từ ôn phỏng vấn visa du học Mỹ đến phi công" },
+  { hang:"TOEIC", so:"745 · 815", chu:"Điểm TOEIC học viên đạt để nộp hồ sơ hãng" }
 ];
 
 /* Poster kết quả & feedback — ảnh nằm trong thư mục ket-qua/ */
 const ANH_KET_QUA = [
+  { file:"dau-2-hang-vna-sun", chu:"Đậu 2 hãng: Vietnam Airlines & Sun PhuQuoc Airways" },
+  { file:"dau-2-hang-vietravel-vna", chu:"Đậu 2 hãng: Vietravel Airlines & Vietnam Airlines" },
   { file:"china-airlines-4-dau", chu:"China Airlines: 5 bạn vào Final, 4 bạn đậu" },
+  { file:"dau-vietravel", chu:"Đậu tiếp viên Vietravel Airlines" },
+  { file:"vna-dot-9-10", chu:"Học viên đậu Vietnam Airlines – đợt tuyển 9/10" },
   { file:"vna-feedback", chu:"+1 Vietnam Airlines – feedback học viên" },
+  { file:"sun-danh-sach-tiep-vien-moi", chu:"Có tên trong danh sách tiếp viên mới Sun PhuQuoc Airways" },
   { file:"cat-canh-1", chu:"Các em lần lượt cất cánh – EVA Air, TOEIC 745 · 815" },
   { file:"chuan-bi-di-bay-2", chu:"Sun PhuQuoc Airways & Vietravel Airlines" },
   { file:"phi-cong-vietjet-3", chu:"Từ ôn visa du học Mỹ đến phi công Vietjet" },
+  { file:"sun-mail-kham-suc-khoe", chu:"Nhận mail mời khám sức khoẻ – Sun PhuQuoc Airways" },
+  { file:"sun-lich-kham-suc-khoe", chu:"Mail khám sức khoẻ đầu vào – Sun PhuQuoc Airways" },
+  { file:"mail-moi-final", chu:"Nhận mail mời phỏng vấn Final" },
+  { file:"vna-vao-final", chu:"Học viên vào Final Vietnam Airlines" },
+  { file:"vna-hoc-vien-nam", chu:"Học viên tại vòng tuyển Vietnam Airlines" },
+  { file:"thao-luan-nhom-trung-de", chu:"Vòng thảo luận nhóm: trúng đề đã luyện cùng cô" },
+  { file:"chon-hang-eva-ana-kuwait", chu:"Học viên được nhiều hãng gọi: phân vân EVA Air, ANA, Kuwait Airways" },
   { file:"review-vna-17-12", chu:"Review vòng tuyển Vietnam Airlines 17/12 tại SGN" },
   { file:"feedback-mong-lung", chu:"Feedback học viên: từ mông lung đến tự tin" },
   { file:"loi-cam-on", chu:"Lời cảm ơn gửi các em học viên" }
