@@ -107,6 +107,21 @@ dialog::backdrop{background:#081410e6}
 dialog video{display:block;max-width:min(94vw,1000px);max-height:80vh;border-radius:12px;background:#000}
 dialog .cap{color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px 0;font-weight:600}
 dialog .x{min-height:44px;min-width:44px;border-radius:50%;border:0;background:var(--y);color:var(--on-y);font:800 20px sans-serif;cursor:pointer;flex:none}
+/* results */
+.wins{background:var(--g);color:#fff}
+.wins h2{color:#fff}.wins .lead{color:#dfe9e3}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:26px 0 0;padding:0;list-style:none}
+.tally li{background:#ffffff12;border:1px solid #ffffff26;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.tally small{font-size:13px;font-weight:600;opacity:.85}
+.tally b{font-size:clamp(22px,2.6vw,28px);font-weight:800;color:var(--y);line-height:1.1}
+.tally span{font-size:14px;opacity:.9;line-height:1.4}
+@media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tally li{padding:12px}.tally span{font-size:13px}}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:10px;scrollbar-width:thin}
+.reel button{flex:none;scroll-snap-align:start;height:clamp(300px,42vw,440px);padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#0003;box-shadow:0 10px 30px -12px #0008}
+.reel img{display:block;height:100%;width:auto}
+.reel button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.rnav{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.rnav button{min-width:44px;min-height:44px;border-radius:50%;border:2px solid #ffffff55;background:transparent;color:#fff;font:700 18px sans-serif;cursor:pointer}
 /* class photos */
 .gal{columns:3 260px;column-gap:14px;margin-top:28px}
 .ph2{break-inside:avoid;margin:0 0 14px;display:block;width:100%;padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden;cursor:zoom-in;text-align:left;color:var(--ink);font:inherit;box-shadow:0 1px 0 var(--line)}
@@ -145,7 +160,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
 <header><div class="bar">
   <a class="logo" href="#top" aria-label="Ms Uyên – về đầu trang"><b>Ms Uyên</b><small>Gen Z giỏi IELTS</small></a>
   <nav aria-label="Mục lục">
-    <a href="#khoa-hoc">Khóa học</a><a href="#lop-hoc">Lớp học</a><a href="#clip">Clip phản xạ</a><a href="#cau-chuyen">Câu chuyện nghề</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
+    <a href="#dau-hang">Đậu hãng</a><a href="#khoa-hoc">Khóa học</a><a href="#lop-hoc">Lớp học</a><a href="#clip">Clip phản xạ</a><a href="#cau-chuyen">Câu chuyện nghề</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
   </nav>
   <a class="btn y zalo" href="#lien-he">Nhắn Zalo</a>
 </div></header>
@@ -181,6 +196,14 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
     </div>
     <div class="stub"><div><small>Cổng</small><b>Zalo</b></div><div><small>Giờ lên tàu</small><b>Hôm nay</b></div><div class="code"></div></div>
   </div>
+</div></section>
+
+<section class="band wins" id="dau-hang"><div class="wrap">
+  <h2>Học viên đậu hãng</h2>
+  <p class="lead">Tin nhắn thật từ các em sau mỗi đợt tuyển — từ phòng thi đến khoang bay.</p>
+  <ul class="tally" id="tally"></ul>
+  <div class="reel" id="reel" aria-label="Poster kết quả học viên"></div>
+  <div class="rnav"><button id="rPrev" aria-label="Ảnh trước">‹</button><button id="rNext" aria-label="Ảnh sau">›</button></div>
 </div></section>
 
 <section class="band" id="khoa-hoc"><div class="wrap">
@@ -287,6 +310,18 @@ if(LOP_HOC.length>6){$('gal').classList.add('short');$('galMore').hidden=false;$
 $('gal').addEventListener('click',e=>{const b=e.target.closest('.ph2');if(!b)return;const p=LOP_HOC[+b.dataset.p];
   vid.hidden=true;pimg.hidden=false;pimg.src='lop-hoc/'+encodeURIComponent(p.file)+'.jpg';pimg.alt=p.chu;$('vcap').textContent=p.chu;
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');});
+
+/* results */
+if(typeof DAU_HANG!=='undefined'){
+  $('tally').innerHTML=DAU_HANG.map(d=>`<li><small>${esc(d.hang)}</small><b>${esc(d.so)}</b><span>${esc(d.chu)}</span></li>`).join('');
+  $('reel').innerHTML=ANH_KET_QUA.map((a,i)=>`<button data-r="${i}"><img src="ket-qua/${encodeURIComponent(a.file)}.jpg" alt="${esc(a.chu)}" loading="lazy"></button>`).join('');
+  $('reel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=ANH_KET_QUA[+b.dataset.r];
+    vid.hidden=true;pimg.hidden=false;pimg.src='ket-qua/'+encodeURIComponent(a.file)+'.jpg';pimg.alt=a.chu;$('vcap').textContent=a.chu;
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');});
+  const step=d=>{const r=$('reel');r.scrollBy({left:d*Math.max(260,r.clientWidth*.7),behavior:'smooth'});};
+  $('rPrev').addEventListener('click',()=>step(-1));$('rNext').addEventListener('click',()=>step(1));
+  $('reel').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+}
 
 /* stories */
 $('stories').innerHTML=CAU_CHUYEN.map(s=>`<article class="story"><span class="tag">${esc(s.the)}</span><h3>${esc(s.ten)}</h3>${

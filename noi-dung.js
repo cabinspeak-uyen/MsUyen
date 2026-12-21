@@ -117,3 +117,26 @@ const LOP_HOC = [
   { file:"lop-hoc-1",         chu:"Giờ học trên lớp" },
   { file:"ielts-lop-toi-2",   chu:"Lớp IELTS làm bài tại lớp" }
 ];
+
+/* ---------- HỌC VIÊN ĐẬU HÃNG ----------
+   Thêm kết quả mới: chép thêm 1 dòng. so = con số nổi bật, chu = dòng mô tả */
+const DAU_HANG = [
+  { hang:"China Airlines", so:"4 đậu", chu:"5 bạn vào Final · 4 bạn đậu · +1 bạn Standby" },
+  { hang:"Vietnam Airlines", so:"+1 đậu", chu:"Đậu tiếp viên Vietnam Airlines" },
+  { hang:"EVA Air", so:"Đang bay", chu:"TOEIC 555 → 775 chỉ trong 7 ngày" },
+  { hang:"Sun PhuQuoc Airways", so:"Đã bay", chu:"Bạn đã bay, bạn đang training" },
+  { hang:"Vietravel Airlines", so:"Training", chu:"Đã học xong 10/14 môn" },
+  { hang:"Vietjet Air", so:"Phi công", chu:"Từ ôn phỏng vấn visa du học Mỹ đến phi công" }
+];
+
+/* Poster kết quả & feedback — ảnh nằm trong thư mục ket-qua/ */
+const ANH_KET_QUA = [
+  { file:"china-airlines-4-dau", chu:"China Airlines: 5 bạn vào Final, 4 bạn đậu" },
+  { file:"vna-feedback", chu:"+1 Vietnam Airlines – feedback học viên" },
+  { file:"cat-canh-1", chu:"Các em lần lượt cất cánh – EVA Air, TOEIC 745 · 815" },
+  { file:"chuan-bi-di-bay-2", chu:"Sun PhuQuoc Airways & Vietravel Airlines" },
+  { file:"phi-cong-vietjet-3", chu:"Từ ôn visa du học Mỹ đến phi công Vietjet" },
+  { file:"review-vna-17-12", chu:"Review vòng tuyển Vietnam Airlines 17/12 tại SGN" },
+  { file:"feedback-mong-lung", chu:"Feedback học viên: từ mông lung đến tự tin" },
+  { file:"loi-cam-on", chu:"Lời cảm ơn gửi các em học viên" }
+];
