@@ -10,7 +10,7 @@
 const LIEN_HE = {
   zalo: "0344755430",                 // số Zalo, viết liền không cách
   zaloHienThi: "0344 755 430",        // số hiển thị trên web
-  tiktok: ""                          // dán link kênh TikTok vào đây, ví dụ "https://www.tiktok.com/@ten-kenh"
+  tiktok: "https://www.tiktok.com/@tienganhhk_msuyen"                          // dán link kênh TikTok vào đây, ví dụ "https://www.tiktok.com/@ten-kenh"
 };
 
 /* ---------- KHÓA HỌC ----------
@@ -64,9 +64,18 @@ const DONG_HANH = {
 /* ---------- CLIP ----------
    Thêm clip mới: tải file .mp4 vào thư mục videos/, ảnh bìa .jpg vào posters/
    rồi chép thêm 1 dòng như mẫu bên dưới.
-   chuDe: "tiep-vien" | "hau-truong" | "giao-tiep" | "ielts" | "toeic"
+   chuDe: "tiep-vien" | "tuyen-dung" | "hang-khong" | "hau-truong" | "giao-tiep" | "ielts" | "toeic"
    khung: "doc" (dọc 9:16) | "vuong" (1:1) | "ngang" (16:9) */
 const CLIP = [
+  { file:"tuyen-dung-eva-air-2027",       chuDe:"tuyen-dung", khung:"doc",   ten:"EVA Air tuyển tiếp viên Việt", phu:"Lịch phỏng vấn Hà Nội 26/01 · TP.HCM 27/01/2027" },
+  { file:"tv-5-luu-y-hang-dai-loan",      chuDe:"tiep-vien", khung:"doc",   ten:"5 lưu ý khi thi hãng Đài Loan", phu:"EVA Air · China Airlines · Starlux" },
+  { file:"tv-eva-p4-mistake-you-made",    chuDe:"tiep-vien", khung:"ngang", ten:"EVA Air · Tell me about a mistake you made", phu:"Câu trả lời ăn điểm vs lỗi của người khác" },
+  { file:"tv-cau4-biggest-weakness",      chuDe:"tiep-vien", khung:"doc",   ten:"Câu hỏi #4 · What is your biggest weakness?", phu:"Luyện phản xạ 3 giây, sửa lỗi từng câu" },
+  { file:"tv-cau-hoi-kho-diem-yeu",       chuDe:"tiep-vien", khung:"doc",   ten:"Câu hỏi khó: Điểm yếu?", phu:"3 bước: thừa nhận, kể, chứng minh" },
+  { file:"tv-trung-dong-tell-me-60s",     chuDe:"tiep-vien", khung:"doc",   ten:"Hãng Trung Đông · Tell me about yourself", phu:"Khung trả lời 60 giây" },
+  { file:"tv-tell-me-about-yourself-story", chuDe:"tiep-vien", khung:"doc", ten:"Tell me about yourself – kể chuyện", phu:"Từ ước mơ bay đến sẵn sàng cho nghề" },
+  { file:"hk-bai3-20-cau-do-an-do-uong",  chuDe:"hang-khong", khung:"doc",  ten:"Bài 3 · 20 câu tiếng Anh hàng không", phu:"Phục vụ đồ ăn, đồ uống – nghe và nhắc lại" },
+  { file:"toeic-ets2026-test7-part5",     chuDe:"toeic",     khung:"ngang", ten:"TOEIC ETS 2026 · Reading Test 7", phu:"Giải chi tiết Part 5 – ngữ pháp, từ vựng" },
   { file:"tv-bai1-tell-me-about-yourself", chuDe:"tiep-vien", khung:"vuong", ten:"Bài 1 · Tell me about yourself", phu:"Giới thiệu bản thân" },
   { file:"tv-bai2-why-cabin-crew",         chuDe:"tiep-vien", khung:"vuong", ten:"Bài 2 · Why cabin crew?", phu:"Vì sao muốn làm tiếp viên?" },
   { file:"tv-bai3-angry-passenger",        chuDe:"tiep-vien", khung:"vuong", ten:"Bài 3 · An angry passenger", phu:"Xử lý khách nổi giận" },
@@ -92,7 +101,7 @@ const CAU_CHUYEN = [
 
 /* ---------- GÓC HỌC THỬ ---------- */
 const HOC_THU = [
-  { link:"hoc-thu/tu-vung-toeic/index.html", ten:"Từ vựng TOEIC – 20 đề luyện", phu:"3.200 từ Listening & Reading theo 20 đề luyện, kèm nghĩa tiếng Việt: tìm từ, che nghĩa tự kiểm tra, thẻ lật flashcard và nghe phát âm." },
+  { link:"hoc-thu/tu-vung-toeic/index.html", hinh:"toeic", ten:"Từ vựng TOEIC – 20 đề luyện", phu:"3.200 từ Listening & Reading theo 20 đề luyện, kèm nghĩa tiếng Việt: tìm từ, che nghĩa tự kiểm tra, thẻ lật flashcard và nghe phát âm." },
   { link:"hoc-thu/aptis-speaking/index.html", hinh:"aptis", ten:"Từ vựng APTIS Speaking B2", phu:"110 thẻ lật từ vựng theo từng phần thi APTIS Speaking (Part 1–4), có nghe phát âm, chế độ danh sách và kiểm tra nhanh." },
   { link:"hoc-thu/speaking-part3/index.html", ten:"Part 3 Quest – Luyện IELTS Speaking Part 3", hinh:"speaking", phu:"Trò chơi luyện nói Part 3 theo khung A.R.E.A: 4 chủ đề × 4 dạng câu hỏi, bấm giờ 30–45 giây, tự chấm checklist và có bài mẫu." },
   { link:"hoc-thu/kitty-hawk/index.html", hinh:"kitty", ten:"Kitty Hawk 1903", phu:"Trò chơi đọc hiểu song ngữ về lịch sử ngành bay — luyện IELTS Reading, có giọng đọc Anh – Việt." }

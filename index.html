@@ -163,6 +163,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
   <nav aria-label="Mục lục">
     <a href="#dau-hang">Đậu hãng</a><a href="#khoa-hoc">Khóa học</a><a href="#lop-hoc">Lớp học</a><a href="#clip">Clip phản xạ</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
   </nav>
+  <a class="btn o tt" id="ttTop" href="https://www.tiktok.com/@tienganhhk_msuyen" target="_blank" rel="noopener">TikTok</a>
   <a class="btn y zalo" href="#lien-he">Nhắn Zalo</a>
 </div></header>
 
@@ -171,7 +172,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
   <div>
     <h1>Tiếng Anh <span>tinh gọn, tự nhiên</span> — cho kỳ thi và cho nghề bay</h1>
     <p class="lead">Ms Uyên dạy IELTS, TOEIC, VSTEP, APTIS, PTE và luyện phỏng vấn tiếp viên, mặt đất. Người dạy từng làm nhân viên mặt đất và đã đậu 2 hãng hàng không quốc tế, nên câu trả lời học viên luyện là câu trả lời dùng được thật.</p>
-    <div class="cta"><a class="btn y zalo" href="#lien-he">Test trình độ & tư vấn lộ trình</a><a class="btn o" href="#clip">Xem clip phản xạ</a></div>
+    <div class="cta"><a class="btn y zalo" href="#lien-he">Test trình độ & tư vấn lộ trình</a><a class="btn o" href="#clip">Xem clip phản xạ</a><a class="btn o" id="ttHero" href="https://www.tiktok.com/@tienganhhk_msuyen" target="_blank" rel="noopener">Kênh TikTok</a></div>
     <ul class="facts">
       <li><b>IELTS 8.0</b>chứng chỉ của Ms Uyên</li>
       <li><b>Đậu 2 hãng</b>hàng không quốc tế</li>
@@ -227,6 +228,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
   <p class="lead">Bấm vào clip để xem. Mỗi clip là một câu hỏi thật, kèm câu trả lời mẫu và phát âm.</p>
   <div class="chips" role="group" aria-label="Lọc theo chủ đề" id="chips"></div>
   <div class="board" id="board"></div>
+  <div style="text-align:center;margin-top:18px"><button class="btn o" id="clipMore" hidden>Xem thêm clip</button></div>
 </div></section>
 
 <section class="band" id="hoc-thu"><div class="wrap">
@@ -275,14 +277,17 @@ $('c-gt').innerHTML=KHOA_HOC.filter(k=>k.nhom==='giao-tiep').map(course).join(''
 $('care').innerHTML=`<h3>${esc(DONG_HANH.tieuDe)}</h3><p>${esc(DONG_HANH.moTa)}</p><ul>${DONG_HANH.y.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><small>${esc(DONG_HANH.ghiChu)}</small>`;
 
 /* clips */
-const TOPICS={'all':'Tất cả','tiep-vien':'Phỏng vấn tiếp viên','hau-truong':'Hậu trường hàng không','giao-tiep':'Giao tiếp','ielts':'IELTS','toeic':'TOEIC'};
+const TOPICS={'all':'Tất cả','tiep-vien':'Phỏng vấn tiếp viên','tuyen-dung':'Tin tuyển dụng','hang-khong':'Tiếng Anh hàng không','hau-truong':'Hậu trường hàng không','giao-tiep':'Giao tiếp','ielts':'IELTS','toeic':'TOEIC'};
 const used=new Set(CLIP.map(c=>c.chuDe));
-let cur='all';
+let cur='all',showAll=false;
 $('chips').innerHTML=Object.entries(TOPICS).filter(([k])=>k==='all'||used.has(k)).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${esc(v)}</button>`).join('');
 const drawBoard=()=>{
-  $('board').innerHTML=CLIP.map((c,i)=>({c,i})).filter(({c})=>cur==='all'||c.chuDe===cur).map(({c,i})=>`<button class="clip" data-i="${i}"><span class="ph" style="background-image:url('posters/${encodeURIComponent(c.file)}.jpg')"></span><span class="tx"><b>${esc(c.ten)}</b><small>${esc(c.phu)}</small></span></button>`).join('');
+  const list=CLIP.map((c,i)=>({c,i})).filter(({c})=>cur==='all'||c.chuDe===cur);
+  $('clipMore').hidden=!(list.length>10&&!showAll);
+  $('board').innerHTML=list.slice(0,showAll?list.length:10).map(({c,i})=>`<button class="clip" data-i="${i}"><span class="ph" style="background-image:url('posters/${encodeURIComponent(c.file)}.jpg')"></span><span class="tx"><b>${esc(c.ten)}</b><small>${esc(c.phu)}</small></span></button>`).join('');
 };
 drawBoard();
+$('clipMore').addEventListener('click',()=>{showAll=true;drawBoard();});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);drawBoard();});
 const dlg=$('dlg'),vid=$('vid');
 $('board').addEventListener('click',e=>{
@@ -323,13 +328,14 @@ if(typeof DAU_HANG!=='undefined'){
 const art=`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#1d4d40"/><rect y="100" width="200" height="50" fill="#e8cf8c"/><path d="M0 104q50-14 100 0t100 0v46H0z" fill="#d9b86a"/><circle cx="160" cy="34" r="14" fill="#f5b700"/><g transform="translate(52 58)" fill="#fffbef"><rect x="0" y="10" width="76" height="4"/><rect x="0" y="22" width="76" height="4"/><rect x="34" y="8" width="3" height="20"/><path d="M76 14l14 4-14 4z"/></g><g fill="#fffbef" opacity=".8"><path d="M30 30q5-5 10 0q5-5 10 0" stroke="#fffbef" fill="none" stroke-width="2"/></g></svg>`;
 const artSpeak=`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#ffc82c"/><g fill="#f2b500">${Array.from({length:60},(_,i)=>`<circle cx="${(i%10)*22+6}" cy="${Math.floor(i/10)*26+8}" r="2.5"/>`).join('')}</g><circle cx="62" cy="80" r="34" fill="#ffc82c" stroke="#17150f" stroke-width="5"/><path d="M34 76a28 28 0 0 1 56 0" fill="none" stroke="#17150f" stroke-width="6" stroke-linecap="round"/><ellipse cx="51" cy="84" rx="4.5" ry="6" fill="#17150f"/><ellipse cx="73" cy="84" rx="4.5" ry="6" fill="#17150f"/><path d="M53 98q9 8 18 0" fill="none" stroke="#17150f" stroke-width="4" stroke-linecap="round"/><rect x="104" y="30" width="84" height="50" rx="14" fill="#fff" stroke="#17150f" stroke-width="4"/><path d="M110 72l-12 16 24-10z" fill="#fff" stroke="#17150f" stroke-width="4" stroke-linejoin="round"/><text x="146" y="62" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="22" fill="#17150f">Part 3</text><g fill="#ffc82c" stroke="#17150f" stroke-width="2"><path d="M120 108l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M150 108l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M180 108l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></g></svg>`;
 const artAptis=`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#1d4d40"/><g transform="rotate(-10 100 80)"><rect x="52" y="34" width="96" height="70" rx="10" fill="#e3f1ea"/></g><g transform="rotate(6 100 80)"><rect x="52" y="36" width="96" height="70" rx="10" fill="#f5b700"/></g><rect x="50" y="40" width="100" height="72" rx="10" fill="#fffbef" stroke="#17302a" stroke-width="3"/><text x="100" y="72" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" fill="#17302a">APTIS</text><text x="100" y="96" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="14" fill="#8a6400">Speaking B2</text></svg>`;
-const ARTS={speaking:()=>artSpeak,aptis:()=>artAptis};
+const artToeic=`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#1b2a4a"/><g fill="#ffffff14">${Array.from({length:8},(_,i)=>`<rect x="${12+i*24}" y="18" width="16" height="114" rx="3"/>`).join('')}</g><rect x="40" y="38" width="120" height="74" rx="12" fill="#f5b700" stroke="#0e1830" stroke-width="3"/><text x="100" y="74" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="24" fill="#0e1830">TOEIC</text><text x="100" y="98" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#0e1830">3.200 từ · 20 đề</text></svg>`;
+const ARTS={speaking:()=>artSpeak,aptis:()=>artAptis,toeic:()=>artToeic};
 $('trial').innerHTML=HOC_THU.map(h=>`<a class="game" href="${esc(h.link)}">${ARTS[h.hinh]?ARTS[h.hinh]():art}<div><h3>${esc(h.ten)}</h3><p>${esc(h.phu)}</p><span>Chơi thử →</span></div></a>`).join('')+(HOC_THU.length%2?'<div class="more">Thêm bài học thử sắp ra mắt</div>':'');
 
 /* contact */
 $('zaloNum').textContent=LIEN_HE.zaloHienThi;
 $('zaloBtn').href=zaloUrl;
-if(LIEN_HE.tiktok){$('ttBtn').href=LIEN_HE.tiktok;$('ttBtn').hidden=false;}
+if(LIEN_HE.tiktok){for(const id of ['ttBtn','ttTop','ttHero']){$(id).href=LIEN_HE.tiktok;$(id).hidden=false;}}else{for(const id of ['ttTop','ttHero'])$(id).hidden=true;}
 
 /* boarding pass destination cycles */
 const D=[['7.0','IELTS'],['Trúng tuyển','Tiếp viên'],['B2','APTIS'],['Tự tin','Giao tiếp']];
