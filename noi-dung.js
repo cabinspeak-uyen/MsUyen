@@ -121,14 +121,14 @@ const LOP_HOC = [
 /* ---------- HỌC VIÊN ĐẬU HÃNG ----------
    Thêm kết quả mới: chép thêm 1 dòng. so = con số nổi bật, chu = dòng mô tả */
 const DAU_HANG = [
+  { hang:"Vietnam Airlines", so:"9 đậu", chu:"Đợt tuyển 9/10 và tháng 12 · có bạn đậu cùng lúc 2 hãng" },
+  { hang:"Sun PhuQuoc Airways", so:"6 đậu", chu:"Có tên trong danh sách tiếp viên mới · có bạn đã bay" },
   { hang:"China Airlines", so:"4 đậu", chu:"5 bạn vào Final · 4 bạn đậu · +1 bạn Standby" },
-  { hang:"Vietnam Airlines", so:"Nhiều bạn đậu", chu:"Đợt tuyển 9/10 và tháng 12 · có bạn vào Final" },
-  { hang:"Sun PhuQuoc Airways", so:"Nhiều bạn đậu", chu:"Có tên trong danh sách tiếp viên mới · đã bay" },
-  { hang:"Vietravel Airlines", so:"Đậu", chu:"Đậu tiếp viên · có bạn đang training" },
+  { hang:"Vietravel Airlines", so:"4 đậu", chu:"Đậu tiếp viên · có bạn đang training" },
+  { hang:"EVA Air", so:"2 đậu", chu:"Có bạn đang bay · TOEIC 555 → 775 chỉ trong 7 ngày" },
+  { hang:"ANA", so:"1 đậu", chu:"All Nippon Airways – Nhật Bản" },
   { hang:"Đậu cùng lúc 2 hãng", so:"2 bạn", chu:"Vietravel + VNA · VNA + Sun PhuQuoc" },
-  { hang:"EVA Air", so:"Đang bay", chu:"TOEIC 555 → 775 chỉ trong 7 ngày" },
-  { hang:"Vietjet Air", so:"Phi công", chu:"Từ ôn phỏng vấn visa du học Mỹ đến phi công" },
-  { hang:"TOEIC", so:"745 · 815", chu:"Điểm TOEIC học viên đạt để nộp hồ sơ hãng" }
+  { hang:"Vietjet Air", so:"Phi công", chu:"Từ ôn phỏng vấn visa du học Mỹ đến phi công" }
 ];
 
 /* Poster kết quả & feedback — ảnh nằm trong thư mục ket-qua/ */

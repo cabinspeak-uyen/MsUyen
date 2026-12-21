@@ -201,7 +201,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
 
 <section class="band wins" id="dau-hang"><div class="wrap">
   <h2>Học viên đậu hãng</h2>
-  <p class="lead">Tin nhắn thật từ các em sau mỗi đợt tuyển — từ phòng thi đến khoang bay.</p>
+  <p class="lead"><b id="tongDau" style="color:var(--y)"></b> Tin nhắn thật từ các em sau mỗi đợt tuyển — từ phòng thi đến khoang bay.</p>
   <ul class="tally" id="tally"></ul>
   <div class="reel" id="reel" aria-label="Poster kết quả học viên"></div>
   <div class="rnav"><button id="rPrev" aria-label="Ảnh trước">‹</button><button id="rNext" aria-label="Ảnh sau">›</button></div>
@@ -314,6 +314,7 @@ $('gal').addEventListener('click',e=>{const b=e.target.closest('.ph2');if(!b)ret
 
 /* results */
 if(typeof DAU_HANG!=='undefined'){
+  {const hs=DAU_HANG.filter(d=>/^\d+ đậu$/.test(d.so));const n=hs.reduce((t,d)=>t+parseInt(d.so),0);if(n)$('tongDau').textContent=n+' lượt đậu tiếp viên tại '+hs.length+' hãng.';}
   $('tally').innerHTML=DAU_HANG.map(d=>`<li><small>${esc(d.hang)}</small><b>${esc(d.so)}</b><span>${esc(d.chu)}</span></li>`).join('');
   $('reel').innerHTML=ANH_KET_QUA.map((a,i)=>`<button data-r="${i}"><img src="ket-qua/${encodeURIComponent(a.file)}.jpg" alt="${esc(a.chu)}" loading="lazy"></button>`).join('');
   $('reel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=ANH_KET_QUA[+b.dataset.r];
