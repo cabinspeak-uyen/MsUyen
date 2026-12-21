@@ -161,7 +161,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
 <header><div class="bar">
   <a class="logo" href="#top" aria-label="Ms Uyên – về đầu trang"><b>Ms Uyên</b><small>Gen Z giỏi IELTS</small></a>
   <nav aria-label="Mục lục">
-    <a href="#dau-hang">Đậu hãng</a><a href="#khoa-hoc">Khóa học</a><a href="#lop-hoc">Lớp học</a><a href="#clip">Clip phản xạ</a><a href="#cau-chuyen">Câu chuyện nghề</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
+    <a href="#dau-hang">Đậu hãng</a><a href="#khoa-hoc">Khóa học</a><a href="#lop-hoc">Lớp học</a><a href="#clip">Clip phản xạ</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
   </nav>
   <a class="btn y zalo" href="#lien-he">Nhắn Zalo</a>
 </div></header>
@@ -229,13 +229,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
   <div class="board" id="board"></div>
 </div></section>
 
-<section class="band" id="cau-chuyen"><div class="wrap">
-  <h2>Câu chuyện nghề</h2>
-  <p class="lead">Chuyện thật ở quầy check-in, phòng thi tuyển và trên đường đi làm nghề hàng không.</p>
-  <div class="stories" id="stories"></div>
-</div></section>
-
-<section class="band clips" id="hoc-thu"><div class="wrap">
+<section class="band" id="hoc-thu"><div class="wrap">
   <h2>Góc học thử</h2>
   <p class="lead">Trò chơi và bài luyện nhỏ để bạn thử cách học của Ms Uyên trước khi đăng ký.</p>
   <div class="trial" id="trial"></div>
@@ -324,10 +318,6 @@ if(typeof DAU_HANG!=='undefined'){
   $('rPrev').addEventListener('click',()=>step(-1));$('rNext').addEventListener('click',()=>step(1));
   $('reel').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
 }
-
-/* stories */
-$('stories').innerHTML=CAU_CHUYEN.map(s=>`<article class="story"><span class="tag">${esc(s.the)}</span><h3>${esc(s.ten)}</h3>${
-  s.sapDang||!s.noiDung.length?'<span class="soon">Bài viết sắp đăng</span>':`<details><summary>Đọc câu chuyện</summary>${s.noiDung.map(p=>`<p>${esc(p)}</p>`).join('')}</details>`}</article>`).join('');
 
 /* trial */
 const art=`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="#1d4d40"/><rect y="100" width="200" height="50" fill="#e8cf8c"/><path d="M0 104q50-14 100 0t100 0v46H0z" fill="#d9b86a"/><circle cx="160" cy="34" r="14" fill="#f5b700"/><g transform="translate(52 58)" fill="#fffbef"><rect x="0" y="10" width="76" height="4"/><rect x="0" y="22" width="76" height="4"/><rect x="34" y="8" width="3" height="20"/><path d="M76 14l14 4-14 4z"/></g><g fill="#fffbef" opacity=".8"><path d="M30 30q5-5 10 0q5-5 10 0" stroke="#fffbef" fill="none" stroke-width="2"/></g></svg>`;
