@@ -123,6 +123,14 @@ dialog .x{min-height:44px;min-width:44px;border-radius:50%;border:0;background:v
 .reel button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 .rnav{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
 .rnav button{min-width:44px;min-height:44px;border-radius:50%;border:2px solid #ffffff55;background:transparent;color:#fff;font:700 18px sans-serif;cursor:pointer}
+/* writing predictions */
+.dd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:14px;margin-top:4px}
+.de{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;cursor:zoom-in;color:var(--ink);font:inherit}
+.de img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%;background:#fff}
+.de span{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.de small{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--y);color:var(--on-y)}
+.de b{font-size:15px;line-height:1.35}
+.de:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 /* class photos */
 .gal{columns:3 260px;column-gap:14px;margin-top:28px}
 .ph2{break-inside:avoid;margin:0 0 14px;display:block;width:100%;padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden;cursor:zoom-in;text-align:left;color:var(--ink);font:inherit;box-shadow:0 1px 0 var(--line)}
@@ -161,7 +169,7 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
 <header><div class="bar">
   <a class="logo" href="#top" aria-label="Ms Uyên – về đầu trang"><b>Ms Uyên</b><small>Gen Z giỏi IELTS</small></a>
   <nav aria-label="Mục lục">
-    <a href="#dau-hang">Đậu hãng</a><a href="#khoa-hoc">Khóa học</a><a href="#lop-hoc">Lớp học</a><a href="#clip">Clip phản xạ</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
+    <a href="#dau-hang">Đậu hãng</a><a href="#khoa-hoc">Khóa học</a><a href="#lop-hoc">Lớp học</a><a href="#clip">Clip phản xạ</a><a href="#doan-de">Đoán đề Writing</a><a href="#hoc-thu">Học thử</a><a href="#lien-he">Liên hệ</a>
   </nav>
   <a class="btn o tt" id="ttTop" href="https://www.tiktok.com/@tienganhhk_msuyen" target="_blank" rel="noopener">TikTok</a>
   <a class="btn y zalo" href="#lien-he">Nhắn Zalo</a>
@@ -231,7 +239,14 @@ footer{padding:22px max(5vw,16px);text-align:center;font-size:14px;color:var(--d
   <div style="text-align:center;margin-top:18px"><button class="btn o" id="clipMore" hidden>Xem thêm clip</button></div>
 </div></section>
 
-<section class="band" id="hoc-thu"><div class="wrap">
+<section class="band" id="doan-de"><div class="wrap">
+  <h2>Đoán đề IELTS Writing Task 1</h2>
+  <p class="lead">Các dạng đề Ms Uyên dự đoán cho kỳ thi sắp tới, kèm từ vựng ghi điểm cho từng đề. Bấm vào đề để xem rõ.</p>
+  <div class="chips" role="group" aria-label="Lọc theo dạng đề" id="ddChips"></div>
+  <div class="dd" id="dd"></div>
+</div></section>
+
+<section class="band clips" id="hoc-thu"><div class="wrap">
   <h2>Góc học thử</h2>
   <p class="lead">Trò chơi và bài luyện nhỏ để bạn thử cách học của Ms Uyên trước khi đăng ký.</p>
   <div class="trial" id="trial"></div>
@@ -322,6 +337,19 @@ if(typeof DAU_HANG!=='undefined'){
   const step=d=>{const r=$('reel');r.scrollBy({left:d*Math.max(260,r.clientWidth*.7),behavior:'smooth'});};
   $('rPrev').addEventListener('click',()=>step(-1));$('rNext').addEventListener('click',()=>step(1));
   $('reel').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+}
+
+/* writing predictions */
+if(typeof DOAN_DE!=='undefined'){
+  const DN={all:'Tất cả',map:'Map',process:'Process',diagram:'Diagram',pie:'Pie chart',bar:'Bar chart',line:'Line graph',table:'Table'};
+  const has=new Set(DOAN_DE.map(d=>d.dang));let dcur='all';
+  $('ddChips').innerHTML=Object.entries(DN).filter(([k])=>k==='all'||has.has(k)).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${esc(v)}${k==='all'?'':' ('+DOAN_DE.filter(d=>d.dang===k).length+')'}</button>`).join('');
+  const drawDD=()=>{$('dd').innerHTML=DOAN_DE.map((d,i)=>({d,i})).filter(({d})=>dcur==='all'||d.dang===dcur).map(({d,i})=>`<button class="de" data-d="${i}"><img src="doan-de/${encodeURIComponent(d.file)}.jpg" alt="${esc(d.ten)}" loading="lazy"><span><small>${esc(DN[d.dang]||d.dang)}</small><b>${esc(d.ten)}</b></span></button>`).join('');};
+  drawDD();
+  $('ddChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;dcur=b.dataset.k;for(const x of $('ddChips').children)x.setAttribute('aria-pressed',x===b);drawDD();});
+  $('dd').addEventListener('click',e=>{const b=e.target.closest('.de');if(!b)return;const d=DOAN_DE[+b.dataset.d];
+    vid.hidden=true;pimg.hidden=false;pimg.src='doan-de/'+encodeURIComponent(d.file)+'.jpg';pimg.alt=d.ten;$('vcap').textContent='Đoán đề Writing Task 1 · '+d.ten;
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');});
 }
 
 /* trial */

@@ -164,3 +164,19 @@ const ANH_KET_QUA = [
   { file:"feedback-mong-lung", chu:"Feedback học viên: từ mông lung đến tự tin" },
   { file:"loi-cam-on", chu:"Lời cảm ơn gửi các em học viên" }
 ];
+
+/* ---------- ĐOÁN ĐỀ IELTS WRITING TASK 1 ----------
+   Thêm đề mới: tải ảnh .jpg vào thư mục doan-de/ rồi chép thêm 1 dòng.
+   dang: "map" | "process" | "diagram" | "pie" | "bar" | "line" | "table" */
+const DOAN_DE = [
+  { file:"map-thi-tran-dalton",       dang:"map",     ten:"Thị trấn Dalton 1815 – 2015" },
+  { file:"map-so-thu-uc",             dang:"map",     ten:"Sở thú ở Úc 1960 – nay" },
+  { file:"map-bai-bien-uc",           dang:"map",     ten:"Khu bãi biển ở Úc 1950 – nay" },
+  { file:"map-cong-vien-nho",         dang:"map",     ten:"Công viên nhỏ 1980 – nay" },
+  { file:"process-bai-rac-xay-dung",  dang:"process", ten:"Bãi chôn lấp rác hiện đại – Xây dựng" },
+  { file:"process-bai-rac-su-dung",   dang:"process", ten:"Bãi chôn lấp rác hiện đại – Sử dụng" },
+  { file:"process-bai-rac-dong-bai",  dang:"process", ten:"Bãi chôn lấp rác hiện đại – Đóng bãi" },
+  { file:"diagram-may-loc-nuoc",      dang:"diagram", ten:"Máy lọc nước đơn giản" },
+  { file:"diagram-lo-xong-khoi",      dang:"diagram", ten:"Lò xông khói tại nhà" },
+  { file:"pie-cac-loai-khoa-hoc",     dang:"pie",     ten:"Các loại khóa học 1984 · 1994 · 2004" }
+];
