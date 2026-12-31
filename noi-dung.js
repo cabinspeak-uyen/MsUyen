@@ -101,6 +101,7 @@ const CAU_CHUYEN = [
 
 /* ---------- GÓC HỌC THỬ ---------- */
 const HOC_THU = [
+  { link:"hoc-thu/little-stem/index.html", hinh:"littlestem", ten:"Little STEM English cho bé 3–5 tuổi", phu:"10 chủ đề cho bé: chạm tranh để nghe, tập nói nhận sao, tìm hình, lật thẻ, tô màu và thí nghiệm nhỏ cùng bố mẹ." },
   { link:"hoc-thu/giao-tiep-co-ban/index.html", hinh:"giaotiep", ten:"Giao tiếp tiếng Anh cơ bản A1–A2", phu:"12 chủ đề đời sống: ở nhà, trường mầm non, đi chợ, vui chơi, nói với con. Nghe mẫu, ghi âm chấm điểm từng từ, đóng vai hội thoại và thi nói." },
   { link:"hoc-thu/tu-vung-nam-moi/index.html", hinh:"nammoi", ten:"Từ vựng giao tiếp: New Year Plans", phu:"15 cụm từ về công việc, sức khỏe và bình an: thẻ từ có phát âm, trắc nghiệm, gõ từ, luyện dịch và 15 câu hỏi phản xạ." },
   { link:"hoc-thu/writing-task1/index.html", hinh:"writing", ten:"Viết IELTS Writing Task 1 từng bước", phu:"Tự viết một bài hoàn chỉnh qua 7 bước, từ phân tích đề đến thân bài. Có gợi ý, kiểm tra cụm từ, đếm từ và bài mẫu." },
